@@ -84,7 +84,7 @@ Ticker in B1. One column per period:
 
 Check that every formula name you use appears in the reference file. The statements have many similarly named items.
 
-## 6. Interactive Brokers live watchlist and portfolio (Pro, TWS/IB Gateway connected)
+## 6. Interactive Brokers live watchlist and portfolio (IB account, TWS/IB Gateway logged in and connected)
 
 Watchlist, with symbol in A, currency in B, security type in C (STK, ETF stocks use STK) and exchange in D (`SMART`):
 
@@ -99,7 +99,7 @@ Watchlist, with symbol in A, currency in B, security type in C (STK, ETF stocks 
 
 Portfolio on its own sheet, in A1: `=EPF.IB.Stream_Portfolio("Symbol,SecType,Position,AvCost,Value,DailyPnL,UnrealizedPnL,RealizedPnL","","UnrealizedPnL","DESC")`. It spills one row per position and updates in real time. Remind the user that each streaming cell uses one of IB's market data lines (about 100 by default), and that data needs the matching IB market data subscriptions (otherwise use the `Delayed*` fields).
 
-## 7. Interactive Brokers option Greeks grid (Pro)
+## 7. Interactive Brokers option Greeks grid (IB account, TWS/IB Gateway connected)
 
 Inputs: underlying in B1 (`SPY`), expiry in B2 as text `"20271217"`, currency in B3 (`USD`). Strikes down column A from row 6. Calls on the left, puts on the right:
 
@@ -125,7 +125,7 @@ Series ids in A: `DGS2` (2-year Treasury), `DGS10` (10-year Treasury), `T10Y2Y` 
 
 For a chart, spill a series on another sheet: `=EPF.FRED.HistoricLookback("DGS10",500,"ASC",FALSE)`. Format the LatestDate column as a date. `PercentChange` formulas, and rate series such as `DGS10` or `UNRATE`, return percentage numbers (3.1 = 3.1%), so leave those cells as plain numbers or divide by 100 before formatting as %.
 
-## 9. IG monitor (Pro, IG account set up in the add-in)
+## 9. IG monitor (IG account and API key set up in the add-in)
 
 Epics in A, for example `CS.D.EURUSD.TODAY.IP`, `IX.D.SPTRD.DAILY.IP` (US 500), `CS.D.USCGC.TODAY.IP` (spot gold). Find epics in the add-in's IG search or with `=EPF.IG.Epic("US","AAPL","DFB")`.
 
