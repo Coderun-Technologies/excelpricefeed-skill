@@ -234,7 +234,7 @@ User Guide: https://www.excelpricefeed.com/userguide/excel-formula-yahoo-finance
 - `EPF.Yahoo.EPS.History.Date.Quarter(ticker, quarter)` Yahoo EPS Quarter Date
 - `EPF.Yahoo.EPS.History.Difference.Quarter(ticker, quarter)` Yahoo EPS Difference Quarter
 - `EPF.Yahoo.EPS.History.Estimate.Quarter(ticker, quarter)` Yahoo EPS Estimate Quarter
-- `EPF.Yahoo.EPS.History.Surprise.Quarter(ticker, quarter)` Yahoo EPS Surprise Quarter. Example: `=EPF.Yahoo.EPS.History.Surprise.Quarter("AAPL",0)`
+- `EPF.Yahoo.EPS.History.Surprise.Quarter(ticker, quarter)` Yahoo EPS Surprise Quarter. Returns a decimal (0.05 = 5%). Example: `=EPF.Yahoo.EPS.History.Surprise.Quarter("AAPL",0)`
 - `EPF.Yahoo.EPS.Revisions.DownLast30Days.Annual(ticker, quarter)` Yahoo annual EPS revision down last 30 days
 - `EPF.Yahoo.EPS.Revisions.DownLast30Days.Quarter(ticker, quarter)` Yahoo quarter EPS revision down last 30 days
 - `EPF.Yahoo.EPS.Revisions.DownLast7Days.Annual(ticker, quarter)` Yahoo annual EPS revision down last 7 days
@@ -255,8 +255,8 @@ User Guide: https://www.excelpricefeed.com/userguide/excel-formula-yahoo-finance
 - `EPF.Yahoo.EPSTrend.Current.Quarter(ticker, quarter)` Yahoo EPS Trend current quarter
 - `EPF.Yahoo.Estimate.Date.Annual(ticker, year)` Yahoo annual estimate date
 - `EPF.Yahoo.Estimate.Date.Quarter(ticker, quarter)` Yahoo annual estimate date
-- `EPF.Yahoo.Growth.Estimate.Annual(ticker, year)` Yahoo annual growth estimate. Example: `=EPF.Yahoo.Growth.Estimate.Annual("AAPL",0)`
-- `EPF.Yahoo.Growth.Estimate.Quarter(ticker, quarter)` Yahoo quarter growth estimate
+- `EPF.Yahoo.Growth.Estimate.Annual(ticker, year)` Yahoo annual growth estimate. Returns a decimal (0.05 = 5%). Example: `=EPF.Yahoo.Growth.Estimate.Annual("AAPL",0)`
+- `EPF.Yahoo.Growth.Estimate.Quarter(ticker, quarter)` Yahoo quarter growth estimate. Returns a decimal (0.05 = 5%)
 - `EPF.Yahoo.Revenue.Estimate.Average.Annual(ticker, year)` Yahoo annual revenue estimate average. Example: `=EPF.Yahoo.Revenue.Estimate.Average.Annual("TSLA",1)`
 - `EPF.Yahoo.Revenue.Estimate.Average.Quarter(ticker, quarter)` Yahoo quarter revenue estimate average
 - `EPF.Yahoo.Revenue.Estimate.High.Annual(ticker, year)` Yahoo annual revenue estimate high
@@ -265,8 +265,8 @@ User Guide: https://www.excelpricefeed.com/userguide/excel-formula-yahoo-finance
 - `EPF.Yahoo.Revenue.Estimate.Low.Quarter(ticker, quarter)` Yahoo quarter revenue estimate low
 - `EPF.Yahoo.Revenue.Estimate.NoAnalysts.Annual(ticker, year)` Yahoo annual revenue estimate no. of analysts
 - `EPF.Yahoo.Revenue.Estimate.NoAnalysts.Quarter(ticker, quarter)` Yahoo quarter revenue estimate no. of analysts
-- `EPF.Yahoo.Revenue.Estimate.SalesGrowth.Annual(ticker, year)` Yahoo annual revenue estimate sales growth
-- `EPF.Yahoo.Revenue.Estimate.SalesGrowth.Quarter(ticker, quarter)` Yahoo quarter revenue estimate sales growth
+- `EPF.Yahoo.Revenue.Estimate.SalesGrowth.Annual(ticker, year)` Yahoo annual revenue estimate sales growth. Returns a decimal (0.05 = 5%)
+- `EPF.Yahoo.Revenue.Estimate.SalesGrowth.Quarter(ticker, quarter)` Yahoo quarter revenue estimate sales growth. Returns a decimal (0.05 = 5%)
 - `EPF.Yahoo.Revenue.Estimate.YearAgoSales.Annual(ticker, year)` Yahoo annual revenue estimate year ago sales
 - `EPF.Yahoo.Revenue.Estimate.YearAgoSales.Quarter(ticker, quarter)` Yahoo quarter revenue estimate year ago sales
 

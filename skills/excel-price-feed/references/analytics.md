@@ -17,49 +17,16 @@ User Guide: https://www.excelpricefeed.com/userguide/black-scholes-option-pricin
 - `EPF.BlackScholes.Theta(optionType, underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the theta of an option using the Black-Scholes model
 - `EPF.BlackScholes.Vega(underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the vega of an option using the Black-Scholes model
 
-## Technical Indicators: Aroon
+## Technical Indicators / Technical Analysis in Excel
 
-User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/aroon
+User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/index
 
 - `EPF.TA.Aroon(inputPrices, inputHighPrices, inputLowPrices, inputDates, lookbackPeriods)` Aroon is a oscillator view of how long ago the new high or low price occurred
-
-## Technical Indicators: Average True Range
-
-User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/average-true-range
-
 - `EPF.TA.ATR(inputPrices, inputHighPrices, inputLowPrices, inputDates, lookbackPeriod)` Average True Range (ATR): a measure of volatility that captures gaps and limits between periods
-
-## Technical Indicators: Bollinger Bands
-
-User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/bollinger-bands
-
 - `EPF.TA.BollingerBands(inputPrices, inputDates, lookbackPeriods, standardDeviations)` Bollinger Bands depict volatility as standard deviation boundary lines from a moving average of Close price
-
-## Technical Indicators: Exponential Moving Average
-
-User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/exponential-moving-average
-
 - `EPF.TA.EMA(inputPrices, inputDates, lookbackPeriod)` Exponential Moving Average (EMA): the exponentially weighted moving average price over a lookback window
-
-## Other
-
 - `EPF.TA.HeikinAshi(inputHighPrices, inputLowPrices, openPrices, closePrices, inputDates)` Heikin-Ashi is a modified candlestick pattern based on prior period prices for smoothing
-
-## Technical Indicators: Moving Average Convergence Divergence (MACD)
-
-User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/moving-average-convergence-divergence
-
 - `EPF.TA.MACD(inputPrices, inputDates, fastPeriods, slowPeriods, signalPeriods)` Moving Average Convergence/Divergence (MACD): a simple oscillator view of two converging/diverging exponential moving averages
-
-## Technical Indicators: Relative Strength Index (RSI)
-
-User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/relative-strength-index
-
 - `EPF.TA.RSI(inputPrices, inputDates, lookbackPeriod)` Relative Strength Index (RSI): measures the strength of the winning/losing streak over N lookback periods on a scale of 0 to 100
 - `EPF.TA.SMA(inputPrices, inputDates, lookbackPeriod)` Simple Moving Average (SMA): the average price over a lookback window
-
-## Technical Indicators: Volume Weighted Average Price
-
-User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/volume-weighted-average-price
-
 - `EPF.TA.VWAP(closePrices, inputHighPrices, inputLowPrices, inputVolume, inputDates)` Volume Weighted Average Price (VWAP): the average price at which the market has traded throughout the day, using both price (close, high and low) and volume
