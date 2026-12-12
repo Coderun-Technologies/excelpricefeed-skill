@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "excelpricefeed",
+  "description": "Excel Price Feed plugins for Claude.",
+  "owner": {
+    "name": "Coderun Technologies",
+    "url": "https://www.excelpricefeed.com"
+  },
+  "plugins": [
+    {
+      "name": "excel-price-feed",
+      "source": "./",
+      "category": "finance"
+    }
+  ]
+}
