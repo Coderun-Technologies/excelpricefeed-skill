@@ -19,6 +19,7 @@ Excel Price Feed (EPF) is an add-in for Windows desktop Excel. It adds about 700
 8. **Use units correctly.** Historical intraday times are UTC; use `EPF.Dates.UTC.To.Local` or the other `EPF.Dates.UTC.To.*` formulas to convert them. Percentages come in two forms, and each reference file says which a formula returns:
    - **Decimals (0.05 = 5%)**: most yields, margins, returns, growth rates, ownership and weightings from Yahoo and EODHD, and implied volatility (Yahoo options chains, IB `IV` fields). Apply Excel % formatting directly.
    - **Percentage numbers (5 = 5%)**: Yahoo `DayChangePercent` and the pre-, post- and overnight-market change percents, Yahoo `5YearAverageDividendYield` and `DebtToEquity`, IG `ChangePercent` and client sentiment, FRED `PercentChange` formulas and series quoted in percent (`DGS10`, `UNRATE`), and EODHD `PercentInsiders` and `PercentInstitutions`. Divide by 100 before applying % formatting or mixing them with decimals (`=EPF.Yahoo.DayChangePercent(A2)/100`), or leave them unformatted with "%" in the column header.
+9. **Use `EPF.Dates.Now.Local()` for today's date, never `TODAY()` or `NOW()`.** Excel's `TODAY()` and `NOW()` are volatile: they recalculate on every change in the workbook, and so does every `=EPF.` formula that takes them as an argument, which refetches the data each time and slows the sheet down. The `EPF.Dates.Now.*` formulas are not volatile and update only when the sheet is refreshed. Use them the same way as `TODAY()`, for example `EDATE(EPF.Dates.Now.Local(),-12)`, `EPF.Dates.Now.Local()-5` or `YEAR(EPF.Dates.Now.Local())`. They return a date and time; wrap in `INT()` where you need the date alone, such as a date shown in a cell. `EPF.Dates.Now.UTC()`, `EPF.Dates.Now.EST()` and the other time zones are in `references/utilities.md`.
 
 ## Before the sheet will work
 
@@ -46,8 +47,8 @@ Yahoo Finance (stocks, ETFs, indices, FX, crypto, futures). Tickers are Yahoo sy
 | Close on a past date | `=EPF.Yahoo.Historic.Close("TSLA","1 May 2025")` |
 | Last N days OHLCV (spills) | `=EPF.Yahoo.HistoricDailyLookback("AAPL",50,"ASC",1)` (ticker, days, "ASC"/"DESC", headers 1/0) |
 | Closes only, last N days (spills) | `=EPF.Yahoo.HistoricDailyLookbackClose("AAPL",250,"ASC",0)` |
-| Any resolution and date range (spills) | `=EPF.Yahoo.HistoricDatePeriod("AMZN","Daily",EDATE(TODAY(),-12),TODAY(),"ASC",1)` (resolution: "1 Minute", "5 Minute", "15 Minute", "30 Minute", "1 Hour", "Daily", "Weekly", "Monthly") |
-| Dividend history (spills) | `=EPF.Yahoo.DividendsDatePeriod("MSFT","1 Jan 2020",TODAY(),"DESC",1)` |
+| Any resolution and date range (spills) | `=EPF.Yahoo.HistoricDatePeriod("AMZN","Daily",EDATE(EPF.Dates.Now.Local(),-12),EPF.Dates.Now.Local(),"ASC",1)` (resolution: "1 Minute", "5 Minute", "15 Minute", "30 Minute", "1 Hour", "Daily", "Weekly", "Monthly") |
+| Dividend history (spills) | `=EPF.Yahoo.DividendsDatePeriod("MSFT","1 Jan 2020",EPF.Dates.Now.Local(),"DESC",1)` |
 | Option expiries, option chain (spill) | `=EPF.Yahoo.OptionsChain.ExpiryDates("TSLA")`, `=EPF.Yahoo.OptionsChain.Straddle("TSLA",B1)` |
 | Annual / quarterly / TTM financials | `=EPF.Yahoo.AnnualRevenue("GOOG",2025)`, `=EPF.Yahoo.QuarterlyRevenue("AAPL",0)` (0 = latest quarter), `=EPF.Yahoo.TTMRevenue("AAPL")` |
 
