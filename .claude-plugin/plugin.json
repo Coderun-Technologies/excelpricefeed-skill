@@ -1,0 +1,11 @@
+{
+  "name": "excel-price-feed",
+  "version": "0.1.0",
+  "description": "Build live market-data spreadsheets with Excel Price Feed (=EPF. formulas): live and historical prices, fundamentals, FX, options, FRED, Interactive Brokers and IG data in Excel.",
+  "author": {
+    "name": "Coderun Technologies"
+  },
+  "homepage": "https://www.excelpricefeed.com",
+  "license": "MIT",
+  "keywords": ["excel", "market-data", "finance", "spreadsheets"]
+}
