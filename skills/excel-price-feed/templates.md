@@ -14,14 +14,14 @@ Inputs: ticker in A, quantity in B, average cost in C.
 | D | Name | `=EPF.Yahoo.Name($A2)` |
 | E | Currency | `=EPF.Yahoo.Currency($A2)` |
 | F | Price | `=EPF.Yahoo.Price($A2)` |
-| G | Day % | `=EPF.Yahoo.DayChangePercent($A2)` |
+| G | Day % | `=EPF.Yahoo.DayChangePercent($A2)/100` |
 | H | Market value | `=B2*F2` |
 | I | Cost | `=B2*C2` |
 | J | P&L | `=H2-I2` |
 | K | P&L % | `=IF(I2=0,"",J2/I2)` |
 | L | Day P&L | `=B2*EPF.Yahoo.DayChange($A2)` |
 
-Add a totals row with `SUM` over H, I, J and L, and a portfolio weight column `=H2/SUM(H:H)`. For mixed currencies, add an FX column that converts to the base currency, for example `=IF(E2="USD",1,EPF.Yahoo.Price(E2&"USD=X"))`, and multiply the value columns by it. Note: London (`.L`) prices are often in pence (GBp).
+Format G and K as %: `DayChangePercent` returns a percentage number (1.2 = 1.2%), hence the `/100`, while K is already a decimal. Add a totals row with `SUM` over H, I, J and L, and a portfolio weight column `=H2/SUM(H:H)`. For mixed currencies, add an FX column that converts to the base currency, for example `=IF(E2="USD",1,EPF.Yahoo.Price(E2&"USD=X"))`, and multiply the value columns by it. Note: London (`.L`) prices are often in pence (GBp).
 
 ## 2. Dividend tracker (Yahoo)
 
@@ -35,6 +35,8 @@ Inputs: ticker in A, shares in B.
 | F | Yield | `=EPF.Yahoo.DividendYield($A2)` |
 | G | Ex-dividend date | `=EPF.Yahoo.ExDividendDate($A2)` |
 | H | Expected annual income | `=B2*E2` |
+
+Format F as % (`DividendYield` returns a decimal, 0.004 = 0.4%).
 
 On a second sheet, put a full payment history for one ticker: `=EPF.Yahoo.DividendsDatePeriod(Sheet1!A2,"1 Jan 2020",TODAY(),"DESC",1)`, in an empty area because it spills.
 
@@ -56,7 +58,7 @@ One row per instrument, with the symbol in A and a display name in B:
 | WTI crude futures | `CL=F` |
 | Bitcoin | `BTC-USD` |
 
-Columns: `=EPF.Yahoo.Price($A2)`, `=EPF.Yahoo.DayChange($A2)`, `=EPF.Yahoo.DayChangePercent($A2)`, `=EPF.Yahoo.DayLow($A2)`, `=EPF.Yahoo.DayHigh($A2)`, `=EPF.Yahoo.52WeekLow($A2)`, `=EPF.Yahoo.52WeekHigh($A2)`, `=EPF.Yahoo.MarketState($A2)`. Add conditional formatting (green/red) on the % change column. For a currency conversion matrix, put currency codes across row 1 and down column A and use `=IF($A2=B$1,1,EPF.Yahoo.Price($A2&B$1&"=X"))`. Suggest Auto Refresh (ribbon) if the user wants it to keep updating.
+Columns: `=EPF.Yahoo.Price($A2)`, `=EPF.Yahoo.DayChange($A2)`, `=EPF.Yahoo.DayChangePercent($A2)`, `=EPF.Yahoo.DayLow($A2)`, `=EPF.Yahoo.DayHigh($A2)`, `=EPF.Yahoo.52WeekLow($A2)`, `=EPF.Yahoo.52WeekHigh($A2)`, `=EPF.Yahoo.MarketState($A2)`. `DayChangePercent` returns a percentage number (1.2 = 1.2%): divide it by 100 if you format the column as %. Add conditional formatting (green/red) on the % change column. For a currency conversion matrix, put currency codes across row 1 and down column A and use `=IF($A2=B$1,1,EPF.Yahoo.Price($A2&B$1&"=X"))`. Suggest Auto Refresh (ribbon) if the user wants it to keep updating.
 
 ## 4. Price history and technical analysis (Yahoo + TA)
 
@@ -121,7 +123,7 @@ Series ids in A: `DGS2` (2-year Treasury), `DGS10` (10-year Treasury), `T10Y2Y` 
 | D | Change | `=EPF.FRED.Last.Change($A2)` |
 | E | % change year ago | `=EPF.FRED.Last.PercentChange.YearAgo($A2)` |
 
-For a chart, spill a series on another sheet: `=EPF.FRED.HistoricLookback("DGS10",500,"ASC",FALSE)`. Format the LatestDate column as a date.
+For a chart, spill a series on another sheet: `=EPF.FRED.HistoricLookback("DGS10",500,"ASC",FALSE)`. Format the LatestDate column as a date. `PercentChange` formulas, and rate series such as `DGS10` or `UNRATE`, return percentage numbers (3.1 = 3.1%), so leave those cells as plain numbers or divide by 100 before formatting as %.
 
 ## 9. IG monitor (Pro, IG account set up in the add-in)
 
@@ -137,4 +139,4 @@ Epics in A, for example `CS.D.EURUSD.TODAY.IP`, `IX.D.SPTRD.DAILY.IP` (US 500), 
 | G | Clients long % | `=EPF.IG.SentimentLong($F2)` |
 | H | Clients short % | `=EPF.IG.SentimentShort($F2)` |
 
-Streaming needs Start Streaming on the ribbon, and each epic added to the subscribed list in the Configuration Pane (max 40). For instruments that can't stream (most shares), use `EPF.IG.Bid` / `EPF.IG.Offer` instead. An account summary block can use `EPF.IG.Stream.Account.Funds()`, `EPF.IG.Stream.Account.PNL()` and `EPF.IG.Stream.Account.Margin()`.
+Streaming needs Start Streaming on the ribbon, and each epic added to the subscribed list in the Configuration Pane (max 40). For instruments that can't stream (most shares), use `EPF.IG.Bid` / `EPF.IG.Offer` instead. Change % and client sentiment come back as percentage numbers (65 = 65%), so leave them as plain numbers or divide by 100 before formatting as %. An account summary block can use `EPF.IG.Stream.Account.Funds()`, `EPF.IG.Stream.Account.PNL()` and `EPF.IG.Stream.Account.Margin()`.
