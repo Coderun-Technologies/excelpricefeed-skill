@@ -38,7 +38,7 @@ Inputs: ticker in A, shares in B.
 
 Format F as % (`DividendYield` returns a decimal, 0.004 = 0.4%).
 
-On a second sheet, put a full payment history for one ticker: `=EPF.Yahoo.DividendsDatePeriod(Sheet1!A2,"1 Jan 2020",TODAY(),"DESC",1)`, in an empty area because it spills.
+On a second sheet, put a full payment history for one ticker: `=EPF.Yahoo.DividendsDatePeriod(Sheet1!A2,"1 Jan 2020",EPF.Dates.Now.Local(),"DESC",1)`, in an empty area because it spills.
 
 ## 3. Markets and FX dashboard (Yahoo)
 
@@ -72,13 +72,13 @@ Columns: `=EPF.Yahoo.Price($A2)`, `=EPF.Yahoo.DayChange($A2)`, `=EPF.Yahoo.DayCh
    Leave enough empty columns for each indicator's output, plus one gap column. Other widths: EMA, VWAP and ATR 2 columns (value, Date); Aroon 4 (AroonUp, AroonDown, Oscillator, Date); HeikinAshi 5 (Date, Open, High, Low, Close). Date is the last column for every TA formula except HeikinAshi. TA formulas spill no header row.
 4. Chart Close with the SMA or Bollinger columns as a line chart.
 
-For intraday data use `=EPF.Yahoo.HistoricDatePeriod(B1,"5 Minute",TODAY()-5,TODAY(),"ASC",1)` (5-minute data goes back 60 days, 1-minute 7 days; times are UTC).
+For intraday data use `=EPF.Yahoo.HistoricDatePeriod(B1,"5 Minute",EPF.Dates.Now.Local()-5,EPF.Dates.Now.Local(),"ASC",1)` (5-minute data goes back 60 days, 1-minute 7 days; times are UTC).
 
 ## 5. Company fundamentals (Yahoo)
 
 Ticker in B1. One column per period:
 
-- Annual: header row `=YEAR(TODAY())-1`, `-2`, `-3`, `-4` in C3:F3, rows such as `=EPF.Yahoo.AnnualRevenue($B$1,C$3)`, `=EPF.Yahoo.AnnualOperatingIncome($B$1,C$3)`. Use `references/yahoo-financials.md` for the exact row names (income statement, balance sheet, cash flow).
+- Annual: header row `=YEAR(EPF.Dates.Now.Local())-1`, `-2`, `-3`, `-4` in C3:F3, rows such as `=EPF.Yahoo.AnnualRevenue($B$1,C$3)`, `=EPF.Yahoo.AnnualOperatingIncome($B$1,C$3)`. Use `references/yahoo-financials.md` for the exact row names (income statement, balance sheet, cash flow).
 - Quarterly: headers 0 to 4 in C3:G3 (0 = latest), a date row `=EPF.Yahoo.QuarterlyDate($B$1,C$3)`, then `=EPF.Yahoo.QuarterlyRevenue($B$1,C$3)` and so on.
 - Ratios block: `EPF.Yahoo.MarketCap`, `EPF.Yahoo.PERatio`, `EPF.Yahoo.PERatioForward`, `EPF.Yahoo.PEGRatio`, `EPF.Yahoo.Beta`, each with `$B$1`.
 
