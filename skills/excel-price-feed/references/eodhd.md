@@ -23,7 +23,7 @@ User Guide: https://www.excelpricefeed.com/userguide/eod-historical-data/stocks-
 - `EPF.EOD.AnalystRatings.StrongSell(code)` Analyst Ratings: Strong Sell
 - `EPF.EOD.AnalystRatings.TargetPrice(code)` Analyst Ratings: Target Price
 - `EPF.EOD.Beta(code)` Beta
-- `EPF.EOD.BookValue(code)` Book Value
+- `EPF.EOD.BookValue(code)` Book Value per Share
 - `EPF.EOD.CIK(code)` CIK
 - `EPF.EOD.CountryISO(code)` Country ISO
 - `EPF.EOD.CountryName(code)` Country Name

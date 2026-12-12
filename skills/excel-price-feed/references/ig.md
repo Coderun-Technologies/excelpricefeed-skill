@@ -6,24 +6,20 @@ Needs the user's own IG account and IG API key, set up in the add-in (Configurat
 
 Arguments in [square brackets] are optional. Text arguments go in double quotes; dates can be a cell, a DATE() or a text date such as "1 May 2025".
 
-## Other
+## Formula Reference: IG Index
+
+User Guide: https://www.excelpricefeed.com/userguide/excel-formula-ig-index
 
 - `EPF.IG.Account.AvailableCash()` IG Index Account Available Cash
 - `EPF.IG.Account.Funds()` IG Index Account Funds
 - `EPF.IG.Account.Margin()` IG Index Account Margin
 - `EPF.IG.Account.PNL()` IG Index Account Profit And Loss
-- `EPF.IG.Expiry(epic)` IG Index option expiry
-- `EPF.IG.Stream.Open(epic)` IG Index stream open mid price
-
-## Formula Reference: IG Index
-
-User Guide: https://www.excelpricefeed.com/userguide/excel-formula-ig-index
-
 - `EPF.IG.Bid(epic)` IG Index bid price
 - `EPF.IG.Change(epic)` IG Index price change compared to open
 - `EPF.IG.ChangePercent(epic)` IG Index price percent change compared to open. Returns a percentage number (5 = 5%)
 - `EPF.IG.Country(epic)` IG Index country code
 - `EPF.IG.Epic(countryCode, ticker, expiry)` IG Index epic
+- `EPF.IG.Expiry(epic)` IG Index option expiry
 - `EPF.IG.High(epic)` IG Index intraday high
 - `EPF.IG.Low(epic)` IG Index intraday low
 - `EPF.IG.MarginFactor(epic)` IG Index margin factor
@@ -50,6 +46,7 @@ User Guide: https://www.excelpricefeed.com/userguide/excel-formula-ig-index
 - `EPF.IG.Stream.High(epic)` IG Index stream intraday high
 - `EPF.IG.Stream.Low(epic)` IG Index stream intraday low
 - `EPF.IG.Stream.Offer(epic)` IG Index stream offer price
+- `EPF.IG.Stream.Open(epic)` IG Index stream open mid price
 - `EPF.IG.Stream.TradeableStatus(epic)` IG Index stream tradeable status
 - `EPF.IG.Stream.UpdateTime(epic)` IG Index stream last update time (UK local time, BST or GMT)
 - `EPF.IG.TradeableStatus(epic)` IG Index tradeable status
