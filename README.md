@@ -14,6 +14,7 @@ skills/excel-price-feed/
   SKILL.md                      Instructions Claude reads first
   templates.md                  Spreadsheet layouts
   references/*.md               Formula reference, one file per data source (generated)
+scripts/version.mjs             Reads, bumps and checks the version (see Versioning)
 ```
 
 ## Install
@@ -36,9 +37,36 @@ skills/excel-price-feed/
 
 While this repo is private, only people with access to it can install from it.
 
+## Versioning
+
+The version (semver, `x.y.z`) is kept in two places that must match:
+
+- `version` in `.claude-plugin/plugin.json`, the source of truth. Claude Code users stay on their installed copy until it changes.
+- `metadata.version` in the frontmatter of `skills/excel-price-feed/SKILL.md`. This copy travels inside the uploaded ZIP,
+  so anyone can tell which version a claude.ai skill is.
+
+Change it only with `node scripts/version.mjs`, which updates both files:
+
+```
+node scripts/version.mjs                 # print the version
+node scripts/version.mjs bump patch      # 0.2.0 -> 0.2.1
+node scripts/version.mjs bump minor      # 0.2.1 -> 0.3.0
+node scripts/version.mjs set 1.0.0
+```
+
+When to bump what:
+
+- **Patch:** the regenerate workflow in `excelpricefeed-web` bumps it itself in each `automation/regenerate-references` PR.
+  Use it by hand only for small fixes.
+- **Minor:** in your PR, whenever you change `SKILL.md`, `templates.md` or add a data source.
+- **Major:** never automatic. Someone sets it on purpose in a PR. We stay on `0.x` until the public release, which is `1.0.0`.
+
+The **Version check** workflow fails a PR when the two files disagree, or when it changes `skills/` without raising the
+version above `master`'s.
+
 ## Releasing
 
-1. Bump `version` in `.claude-plugin/plugin.json` (users stay on the old copy until it changes).
+1. Make sure the version is bumped (see Versioning).
 2. Run `claude plugin validate --strict .` from the repo root. It should print `Validation passed`.
 3. To submit or update the directory listing, use the developer portal at https://claude.ai/directory/manage
    (see https://code.claude.com/docs/en/plugins/publish). The portal runs extra checks that the CLI does not.

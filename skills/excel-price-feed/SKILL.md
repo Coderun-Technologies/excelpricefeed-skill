@@ -1,6 +1,8 @@
 ---
 name: excel-price-feed
 description: Build live market-data spreadsheets with Excel Price Feed (=EPF. formulas). Use for live or historical prices, fundamentals, FX, options, FRED, Interactive Brokers or IG data in Excel.
+metadata:
+  version: "0.2.0"
 ---
 
 # Building spreadsheets with Excel Price Feed
