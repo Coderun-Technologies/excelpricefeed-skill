@@ -22,8 +22,8 @@ User Guide: https://www.excelpricefeed.com/userguide/excel-formula-yahoo-finance
 - `EPF.Yahoo.FinancialsCurrency(ticker)` Yahoo financial reporting currency
 - `EPF.Yahoo.MarketOpen(ticker)` Yahoo Market Open
 - `EPF.Yahoo.MarketState(ticker)` Yahoo Market State
-- `EPF.Yahoo.PrevClose(ticker)` Yahoo Previous Close. Example: `=EPF.Yahoo.PrevClose("VOO")`
-- `EPF.Yahoo.Price(ticker)` Yahoo price. Example: `=EPF.Yahoo.Price("CL=F")`
+- `EPF.Yahoo.PrevClose(ticker)` Yahoo Previous Close. Example: `=EPF.Yahoo.PrevClose("AAPL")`
+- `EPF.Yahoo.Price(ticker)` Yahoo price. Example: `=EPF.Yahoo.Price("AAPL")`
 
 ## Stocks: quote, profile, key statistics, dividends, earnings dates
 
@@ -170,7 +170,7 @@ User Guide: https://www.excelpricefeed.com/userguide/excel-array-formulas-yahoo-
 - `EPF.Yahoo.HistoricDailyLookbackAdjustedClose(ticker, numDataPoints, order, includeHeaders)` Yahoo Finance historic daily adjusted close only
 - `EPF.Yahoo.HistoricDailyLookbackClose(ticker, numDataPoints, order, includeHeaders)` Yahoo Finance historic daily close only
 - `EPF.Yahoo.HistoricDailyWeeklyMonthly(ticker, startDate, endDate, order, includeHeaders)` Yahoo Finance historic daily/weekly/monthly data. Example: `=EPF.Yahoo.HistoricDailyWeeklyMonthly("AAPL","1 Oct 2025","15 Nov 2025", "DESC", 1)`
-- `EPF.Yahoo.HistoricDatePeriod(ticker, resolution, startDate, endDate, order, includeHeaders, includePrePost)` Yahoo Finance download historic data
+- `EPF.Yahoo.HistoricDatePeriod(ticker, resolution, startDate, endDate, [order], [includeHeaders], [includePrePost])` Yahoo Finance download historic data
 - `EPF.Yahoo.HistoricIntraday(ticker, resolution, Date, includePrePost, order, includeHeaders)` Yahoo Finance download historic intraday data
 - `EPF.Yahoo.HistoricLookbackDailyWeeklyMonthly(ticker, requestedNumDays, order, includeHeaders)` Yahoo Finance historic daily data
 - `EPF.Yahoo.Splits.DatePeriod(ticker, startDate, endDate, order, includeHeaders)` Yahoo Finance download stock split data
