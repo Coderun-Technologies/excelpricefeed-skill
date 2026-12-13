@@ -10,11 +10,11 @@ Arguments in [square brackets] are optional. Text arguments go in double quotes;
 
 User Guide: https://www.excelpricefeed.com/userguide/federal-reserve-economic-data/excel-formula-reference
 
-- `EPF.FRED.HistoricLookback(seriesID, requestedNumPoints, order, hideDateColumn)` FRED historic lookback
-- `EPF.FRED.HistoricLookback.Change(seriesID, requestedNumPoints, order, hideDateColumn)` FRED historic lookback change
-- `EPF.FRED.HistoricLookback.Change.YearAgo(seriesID, requestedNumPoints, order, hideDateColumn)` FRED historic lookback change from year ago
-- `EPF.FRED.HistoricLookback.PercentChange(seriesID, requestedNumPoints, order, hideDateColumn)` FRED historic lookback % change. Returns a percentage number (5 = 5%)
-- `EPF.FRED.HistoricLookback.PercentChange.YearAgo(seriesID, requestedNumPoints, order, hideDateColumn)` FRED historic lookback % change from year ago. Returns a percentage number (5 = 5%)
+- `EPF.FRED.HistoricLookback(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback
+- `EPF.FRED.HistoricLookback.Change(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback change
+- `EPF.FRED.HistoricLookback.Change.YearAgo(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback change from year ago
+- `EPF.FRED.HistoricLookback.PercentChange(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback % change. Returns a percentage number (5 = 5%)
+- `EPF.FRED.HistoricLookback.PercentChange.YearAgo(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback % change from year ago. Returns a percentage number (5 = 5%)
 - `EPF.FRED.Last(seriesID)` FRED last price
 - `EPF.FRED.Last.Change(seriesID)` FRED last price change
 - `EPF.FRED.Last.Change.YearAgo(seriesID)` FRED last price change from year ago
