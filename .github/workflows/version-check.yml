@@ -1,0 +1,27 @@
+# Checks the skill version on every PR (issue #26):
+# - .claude-plugin/plugin.json "version" and SKILL.md metadata.version must match;
+# - a PR that changes skills/ must raise the version above master's.
+# Fix with: node scripts/version.mjs bump <patch|minor|major>
+
+name: Version check
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check the version
+        run: node scripts/version.mjs check "origin/${{ github.base_ref }}"
