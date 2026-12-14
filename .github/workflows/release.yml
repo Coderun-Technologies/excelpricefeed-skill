@@ -1,7 +1,7 @@
 # Publishes the skill ZIP as a GitHub release (issue #20).
 #
 # Runs when the skill or its version changes on master (normally when a regenerate PR or a hand-made skill PR merges),
-# and on demand from the Actions tab. If a release for the current version already exists it does nothing, so
+# when this file changes (so merging it publishes the current version straight away), and on demand from the Actions tab. If a release for the current version already exists it does nothing, so
 # re-running it is safe.
 #
 # Each release v<version> attaches two copies of the same ZIP:
@@ -19,6 +19,7 @@ on:
     paths:
       - 'skills/excel-price-feed/**'
       - '.claude-plugin/plugin.json'
+      - '.github/workflows/release.yml'
   workflow_dispatch:
 
 concurrency:
