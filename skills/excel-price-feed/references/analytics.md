@@ -10,63 +10,63 @@ Arguments in [square brackets] are optional. Text arguments go in double quotes;
 
 User Guide: https://www.excelpricefeed.com/userguide/black-scholes-option-pricing-greeks-formulas
 
-- `EPF.BlackScholes.Delta(optionType, underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the delta of an option using the Black-Scholes model
-- `EPF.BlackScholes.Gamma(underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the gamma of an option using the Black-Scholes model
-- `EPF.BlackScholes.Premium(optionType, underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the premium of an option using the Black-Scholes model
-- `EPF.BlackScholes.Rho(optionType, underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the rho of an option using the Black-Scholes model
-- `EPF.BlackScholes.Theta(optionType, underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the theta of an option using the Black-Scholes model
-- `EPF.BlackScholes.Vega(underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the vega of an option using the Black-Scholes model
+- `EPF.BlackScholes.Delta(optionType, underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the delta of an option using the Black-Scholes model. Example: `=EPF.BlackScholes.Delta("Call",100,100,0.5,0.25,0.05,0)`
+- `EPF.BlackScholes.Gamma(underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the gamma of an option using the Black-Scholes model. Example: `=EPF.BlackScholes.Gamma(100,100,0.5,0.25,0.05,0)`
+- `EPF.BlackScholes.Premium(optionType, underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the premium of an option using the Black-Scholes model. Example: `=EPF.BlackScholes.Premium("Call",100,100,0.5,0.25,0.05,0)`
+- `EPF.BlackScholes.Rho(optionType, underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the rho of an option using the Black-Scholes model. Example: `=EPF.BlackScholes.Rho("Call",100,100,0.5,0.25,0.05,0)`
+- `EPF.BlackScholes.Theta(optionType, underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the theta of an option using the Black-Scholes model. Example: `=EPF.BlackScholes.Theta("Call",100,100,0.5,0.25,0.05,0)`
+- `EPF.BlackScholes.Vega(underlyingPrice, strikePrice, timeToExpiry, vol, interest, div)` Calculate the vega of an option using the Black-Scholes model. Example: `=EPF.BlackScholes.Vega(100,100,0.5,0.25,0.05,0)`
 
 ## Technical Indicators: Aroon
 
 User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/aroon
 
-- `EPF.TA.Aroon(inputPrices, inputHighPrices, inputLowPrices, inputDates, lookbackPeriods)` Aroon is a oscillator view of how long ago the new high or low price occurred
+- `EPF.TA.Aroon(inputPrices, inputHighPrices, inputLowPrices, inputDates, lookbackPeriods)` Aroon is a oscillator view of how long ago the new high or low price occurred. Example: `=EPF.TA.Aroon(D2:D101,B2:B101,C2:C101,A2:A101,25)`
 
 ## Technical Indicators: Average True Range
 
 User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/average-true-range
 
-- `EPF.TA.ATR(inputPrices, inputHighPrices, inputLowPrices, inputDates, lookbackPeriod)` Average True Range (ATR): a measure of volatility that captures gaps and limits between periods
+- `EPF.TA.ATR(inputPrices, inputHighPrices, inputLowPrices, inputDates, lookbackPeriod)` Average True Range (ATR): a measure of volatility that captures gaps and limits between periods. Example: `=EPF.TA.ATR(D2:D101,B2:B101,C2:C101,A2:A101,14)`
 
 ## Technical Indicators: Bollinger Bands
 
 User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/bollinger-bands
 
-- `EPF.TA.BollingerBands(inputPrices, inputDates, lookbackPeriods, standardDeviations)` Bollinger Bands depict volatility as standard deviation boundary lines from a moving average of Close price
+- `EPF.TA.BollingerBands(inputPrices, inputDates, lookbackPeriods, standardDeviations)` Bollinger Bands depict volatility as standard deviation boundary lines from a moving average of Close price. Example: `=EPF.TA.BollingerBands(B2:B101,A2:A101,20,2)`
 
 ## Technical Indicators: Exponential Moving Average
 
 User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/exponential-moving-average
 
-- `EPF.TA.EMA(inputPrices, inputDates, lookbackPeriod)` Exponential Moving Average (EMA): the exponentially weighted moving average price over a lookback window
+- `EPF.TA.EMA(inputPrices, inputDates, lookbackPeriod)` Exponential Moving Average (EMA): the exponentially weighted moving average price over a lookback window. Example: `=EPF.TA.EMA(B2:B101,A2:A101,20)`
 
 ## Technical Indicators: Heikin Ashi
 
 User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/heikin-ashi
 
-- `EPF.TA.HeikinAshi(inputHighPrices, inputLowPrices, openPrices, closePrices, inputDates)` Heikin-Ashi is a modified candlestick pattern based on prior period prices for smoothing
+- `EPF.TA.HeikinAshi(inputHighPrices, inputLowPrices, openPrices, closePrices, inputDates)` Heikin-Ashi is a modified candlestick pattern based on prior period prices for smoothing. Example: `=EPF.TA.HeikinAshi(C2:C100,D2:D100,B2:B100,E2:E100,A2:A100)`
 
 ## Technical Indicators: Moving Average Convergence Divergence (MACD)
 
 User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/moving-average-convergence-divergence
 
-- `EPF.TA.MACD(inputPrices, inputDates, fastPeriods, slowPeriods, signalPeriods)` Moving Average Convergence/Divergence (MACD): a simple oscillator view of two converging/diverging exponential moving averages
+- `EPF.TA.MACD(inputPrices, inputDates, fastPeriods, slowPeriods, signalPeriods)` Moving Average Convergence/Divergence (MACD): a simple oscillator view of two converging/diverging exponential moving averages. Example: `=EPF.TA.MACD(B2:B502,A2:A502,12,26,9)`
 
 ## Technical Indicators: Relative Strength Index (RSI)
 
 User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/relative-strength-index
 
-- `EPF.TA.RSI(inputPrices, inputDates, lookbackPeriod)` Relative Strength Index (RSI): measures the strength of the winning/losing streak over N lookback periods on a scale of 0 to 100
+- `EPF.TA.RSI(inputPrices, inputDates, lookbackPeriod)` Relative Strength Index (RSI): measures the strength of the winning/losing streak over N lookback periods on a scale of 0 to 100. Example: `=EPF.TA.RSI(B2:B63,A2:A63,14)`
 
 ## Technical Indicators: Simple Moving Average
 
 User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/simple-moving-average
 
-- `EPF.TA.SMA(inputPrices, inputDates, lookbackPeriod)` Simple Moving Average (SMA): the average price over a lookback window
+- `EPF.TA.SMA(inputPrices, inputDates, lookbackPeriod)` Simple Moving Average (SMA): the average price over a lookback window. Example: `=EPF.TA.SMA(A2:A100,B2:B100,5)`
 
 ## Technical Indicators: Volume Weighted Average Price
 
 User Guide: https://www.excelpricefeed.com/userguide/technical-analysis/volume-weighted-average-price
 
-- `EPF.TA.VWAP(closePrices, inputHighPrices, inputLowPrices, inputVolume, inputDates)` Volume Weighted Average Price (VWAP): the average price at which the market has traded throughout the day, using both price (close, high and low) and volume
+- `EPF.TA.VWAP(closePrices, inputHighPrices, inputLowPrices, inputVolume, inputDates)` Volume Weighted Average Price (VWAP): the average price at which the market has traded throughout the day, using both price (close, high and low) and volume. Example: `=EPF.TA.VWAP(E2:E118,C2:C118,D2:D118,F2:F118,A2:A118)`

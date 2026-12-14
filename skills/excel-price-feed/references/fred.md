@@ -10,14 +10,14 @@ Arguments in [square brackets] are optional. Text arguments go in double quotes;
 
 User Guide: https://www.excelpricefeed.com/userguide/federal-reserve-economic-data/excel-formula-reference
 
-- `EPF.FRED.HistoricLookback(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback
-- `EPF.FRED.HistoricLookback.Change(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback change
-- `EPF.FRED.HistoricLookback.Change.YearAgo(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback change from year ago
-- `EPF.FRED.HistoricLookback.PercentChange(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback % change. Returns a percentage number (5 = 5%)
-- `EPF.FRED.HistoricLookback.PercentChange.YearAgo(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback % change from year ago. Returns a percentage number (5 = 5%)
-- `EPF.FRED.Last(seriesID)` FRED last price
-- `EPF.FRED.Last.Change(seriesID)` FRED last price change
-- `EPF.FRED.Last.Change.YearAgo(seriesID)` FRED last price change from year ago
-- `EPF.FRED.Last.PercentChange(seriesID)` FRED last price % change. Returns a percentage number (5 = 5%)
-- `EPF.FRED.Last.PercentChange.YearAgo(seriesID)` FRED last price % change from year ago. Returns a percentage number (5 = 5%)
-- `EPF.FRED.LatestDate(seriesID)` FRED last date
+- `EPF.FRED.HistoricLookback(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback. Example: `=EPF.FRED.HistoricLookback("UNRATE",12,"DESC",0)`
+- `EPF.FRED.HistoricLookback.Change(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback change. Example: `=EPF.FRED.HistoricLookback.Change("GDP",8,"DESC",0)`
+- `EPF.FRED.HistoricLookback.Change.YearAgo(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback change from year ago. Example: `=EPF.FRED.HistoricLookback.Change.YearAgo("PAYEMS",12,"DESC",0)`
+- `EPF.FRED.HistoricLookback.PercentChange(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback % change. Returns a percentage number (5 = 5%). Example: `=EPF.FRED.HistoricLookback.PercentChange("GDP",8,"DESC",0)`
+- `EPF.FRED.HistoricLookback.PercentChange.YearAgo(seriesID, requestedNumPoints, [order], [hideDateColumn])` FRED historic lookback % change from year ago. Returns a percentage number (5 = 5%). Example: `=EPF.FRED.HistoricLookback.PercentChange.YearAgo("CPIAUCSL",12,"DESC",0)`
+- `EPF.FRED.Last(seriesID)` FRED last price. Example: `=EPF.FRED.Last("DGS10")`
+- `EPF.FRED.Last.Change(seriesID)` FRED last price change. Example: `=EPF.FRED.Last.Change("DGS10")`
+- `EPF.FRED.Last.Change.YearAgo(seriesID)` FRED last price change from year ago. Example: `=EPF.FRED.Last.Change.YearAgo("UNRATE")`
+- `EPF.FRED.Last.PercentChange(seriesID)` FRED last price % change. Returns a percentage number (5 = 5%). Example: `=EPF.FRED.Last.PercentChange("CPIAUCSL")`
+- `EPF.FRED.Last.PercentChange.YearAgo(seriesID)` FRED last price % change from year ago. Returns a percentage number (5 = 5%). Example: `=EPF.FRED.Last.PercentChange.YearAgo("CPIAUCSL")`
+- `EPF.FRED.LatestDate(seriesID)` FRED last date. Example: `=EPF.FRED.LatestDate("DGS10")`
