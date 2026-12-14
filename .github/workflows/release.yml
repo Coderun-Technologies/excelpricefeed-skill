@@ -1,0 +1,100 @@
+# Publishes the skill ZIP as a GitHub release (issue #20).
+#
+# Runs when the skill or its version changes on master (normally when a regenerate PR or a hand-made skill PR merges),
+# when this file changes (so merging it publishes the current version straight away), and on demand from the Actions tab. If a release for the current version already exists it does nothing, so
+# re-running it is safe.
+#
+# Each release v<version> attaches two copies of the same ZIP:
+#   excel-price-feed-skill-<version>.zip   the versioned copy
+#   excel-price-feed-skill.zip             fixed name, so this link always serves the newest release:
+#     https://github.com/Coderun-Technologies/excelpricefeed-skill/releases/latest/download/excel-price-feed-skill.zip
+# www.excelpricefeed.com/download/excel-price-feed-skill.zip redirects to that link (Web.config in excelpricefeed-web),
+# so do not rename the fixed-name asset, and never mark these releases as pre-releases ("latest" skips those).
+
+name: Release skill ZIP
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'skills/excel-price-feed/**'
+      - '.claude-plugin/plugin.json'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: release-skill
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Read the version
+        id: version
+        run: |
+          node scripts/version.mjs check
+          version=$(node scripts/version.mjs)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check for an existing release
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release $TAG already exists, nothing to publish. Bump the version to publish a new one." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Same layout as build-skill.mjs in excelpricefeed-web: the excel-price-feed folder at the ZIP root.
+      - name: Build the ZIP
+        if: steps.existing.outputs.found == 'false'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir -p dist
+          (cd skills && zip -r -X -q "../dist/excel-price-feed-skill-$VERSION.zip" excel-price-feed -x '*.DS_Store')
+          cp "dist/excel-price-feed-skill-$VERSION.zip" dist/excel-price-feed-skill.zip
+          unzip -l dist/excel-price-feed-skill.zip
+          unzip -l dist/excel-price-feed-skill.zip | grep -q ' excel-price-feed/SKILL.md$'
+
+      - name: Publish the release
+        if: steps.existing.outputs.found == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          Excel Price Feed skill $VERSION.
+
+          To use it in Claude.ai, Claude Desktop or Cowork, download \`excel-price-feed-skill.zip\` below and upload it under
+          Settings > Capabilities > Skills. \`excel-price-feed-skill-$VERSION.zip\` is the same file with the version in its name.
+          In Claude Code, install the plugin instead (see the README).
+          EOF
+          gh release create "$TAG" \
+            "dist/excel-price-feed-skill-$VERSION.zip" \
+            dist/excel-price-feed-skill.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Excel Price Feed skill $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --generate-notes \
+            --latest
+          url=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url)
+          echo "Published $TAG: $url" | tee -a "$GITHUB_STEP_SUMMARY"

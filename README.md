@@ -15,6 +15,7 @@ skills/excel-price-feed/
   templates.md                  Spreadsheet layouts
   references/*.md               Formula reference, one file per data source (generated)
 scripts/version.mjs             Reads, bumps and checks the version (see Versioning)
+.github/workflows/              Version check on PRs; publishes the skill ZIP as a release (see Releasing)
 ```
 
 ## Install
@@ -33,7 +34,8 @@ scripts/version.mjs             Reads, bumps and checks the version (see Version
   ```
 
 - **Claude.ai / Claude Desktop / Cowork:** once the plugin is listed in the Claude directory, add it from there. Until then,
-  zip the `skills/excel-price-feed` folder and upload it under Settings > Capabilities > Skills.
+  download `excel-price-feed-skill.zip` from the [latest release](https://github.com/Coderun-Technologies/excelpricefeed-skill/releases/latest)
+  and upload it under Settings > Capabilities > Skills.
 
 While this repo is private, only people with access to it can install from it.
 
@@ -65,6 +67,24 @@ The **Version check** workflow fails a PR when the two files disagree, or when i
 version above `master`'s.
 
 ## Releasing
+
+### Skill ZIP (GitHub Releases)
+
+The **Release skill ZIP** workflow (`.github/workflows/release.yml`) publishes a GitHub release whenever `skills/` or
+`plugin.json` changes on `master` with a version that has no release yet. You can also run it from the Actions tab.
+Release `v<version>` attaches two copies of the same ZIP (the `excel-price-feed` folder at the ZIP root):
+
+- `excel-price-feed-skill-<version>.zip`, the versioned copy;
+- `excel-price-feed-skill.zip`, a fixed name, so that
+  https://github.com/Coderun-Technologies/excelpricefeed-skill/releases/latest/download/excel-price-feed-skill.zip
+  always serves the newest version.
+
+The website's `https://www.excelpricefeed.com/download/excel-price-feed-skill.zip` redirects to that link (a rule in
+`Web.config` in `excelpricefeed-web`). Link to the excelpricefeed.com address, keep the fixed asset name, and don't
+mark these releases as pre-releases, since `releases/latest` skips them. The links only work for everyone once this
+repo is public.
+
+### Plugin and directory listing
 
 1. Make sure the version is bumped (see Versioning).
 2. Run `claude plugin validate --strict .` from the repo root. It should print `Validation passed`.
