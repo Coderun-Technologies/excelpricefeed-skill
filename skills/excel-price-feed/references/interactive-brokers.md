@@ -10,9 +10,9 @@ Arguments in [square brackets] are optional. Text arguments go in double quotes;
 
 User Guide: https://www.excelpricefeed.com/userguide/interactive-brokers/excel-formulas-market-data
 
-- `EPF.IB.Stream_MarketData(field, symbol, secType, currency, exchange, [primaryExchange], [lastTradeDateOrContractMonth], [strike], [multiplier], [right], [tradingClass])` Interactive Brokers stream market data
-- `EPF.IB.Stream_MarketData_ConId(field, contractId, [exchange])` Interactive Brokers stream market data using contract id
-- `EPF.IB.Stream_MarketData_Symbol(field, symbol, [currency], [secType], [exchange])` Interactive Brokers stream any market data field by symbol
+- `EPF.IB.Stream_MarketData(field, symbol, secType, currency, exchange, [primaryExchange], [lastTradeDateOrContractMonth], [strike], [multiplier], [right], [tradingClass])` Interactive Brokers stream market data. Example: `=EPF.IB.Stream_MarketData("BidPrice","AAPL","STK","USD","SMART")`
+- `EPF.IB.Stream_MarketData_ConId(field, contractId, [exchange])` Interactive Brokers stream market data using contract id. Example: `=EPF.IB.Stream_MarketData_ConId("BidPrice","479624278","PAXOS")`
+- `EPF.IB.Stream_MarketData_Symbol(field, symbol, [currency], [secType], [exchange])` Interactive Brokers stream any market data field by symbol. Example: `=EPF.IB.Stream_MarketData_Symbol("BidPrice","AAPL")`
 
 ## Excel Formula Reference: Portfolio
 

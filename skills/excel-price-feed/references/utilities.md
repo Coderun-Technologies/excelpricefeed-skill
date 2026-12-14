@@ -23,21 +23,21 @@ User Guide: https://www.excelpricefeed.com/userguide/date-time-formulas
 - `EPF.Dates.UTC.To.EST(dateIn)` Convert a UTC date/time to a US Eastern Standard Time (New York)
 - `EPF.Dates.UTC.To.GMT(dateIn)` Convert a UTC date/time to GMT Standard Time (London)
 - `EPF.Dates.UTC.To.JST(dateIn)` Convert a UTC date/time to Tokyo Standard Time
-- `EPF.Dates.UTC.To.Local(dateIn)` Convert a UTC date/time to a local date/time
+- `EPF.Dates.UTC.To.Local(dateIn)` Convert a UTC date/time to a local date/time. Example: `=EPF.Dates.UTC.To.Local(E2)`
 - `EPF.Dates.UTC.To.TimeZone(dateIn, timeZone)` Convert a UTC date/time to specific timezone
 
 ## Instrument Identifier Conversion Formulas
 
 User Guide: https://www.excelpricefeed.com/userguide/instrument-code-isin-cusip-conversion-formulas
 
-- `EPF.ID.CUSIP.To.Ticker(cusip)` Converts a CUSIP identifier to a ticker
-- `EPF.ID.FIGI.To.Ticker(figi)` Converts a FIGI identifier to a ticker
-- `EPF.ID.ISIN.To.Ticker(isin)` Converts an ISIN identifier to a ticker
-- `EPF.ID.SEDOL.To.Ticker(sedol)` Converts a SEDOL identifier to a ticker
-- `EPF.ID.WKN.To.Ticker(wkn)` Converts a WKN identifier to a ticker
+- `EPF.ID.CUSIP.To.Ticker(cusip)` Converts a CUSIP identifier to a ticker. Example: `=EPF.ID.CUSIP.To.Ticker("037833100")`
+- `EPF.ID.FIGI.To.Ticker(figi)` Converts a FIGI identifier to a ticker. Example: `=EPF.ID.FIGI.To.Ticker("BBG000HW2KR4")`
+- `EPF.ID.ISIN.To.Ticker(isin)` Converts an ISIN identifier to a ticker. Example: `=EPF.ID.ISIN.To.Ticker("US4592001014")`
+- `EPF.ID.SEDOL.To.Ticker(sedol)` Converts a SEDOL identifier to a ticker. Example: `=EPF.ID.SEDOL.To.Ticker("0540528")`
+- `EPF.ID.WKN.To.Ticker(wkn)` Converts a WKN identifier to a ticker. Example: `=EPF.ID.WKN.To.Ticker("519000")`
 
 ## Excel Formula Reference: Stock Options
 
 User Guide: https://www.excelpricefeed.com/userguide/excel-formula-yahoo-finance/stock-options
 
-- `EPF.OptionTicker(stockTicker, optionType, expiryDate, strikePrice)` Builds the OCC/OSI option symbol from stock ticker, Put or Call, expiry date and strike
+- `EPF.OptionTicker(stockTicker, optionType, expiryDate, strikePrice)` Builds the OCC/OSI option symbol from stock ticker, Put or Call, expiry date and strike. Example: `=EPF.OptionTicker("AAPL","Put","17 Jun 2027",250)`

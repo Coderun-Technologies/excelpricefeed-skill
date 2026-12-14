@@ -73,8 +73,8 @@ User Guide: https://www.excelpricefeed.com/userguide/eod-historical-data/stocks-
 - `EPF.EOD.Sector(code)` Sector. Example: `=EPF.EOD.Sector("AAPL.US")`
 - `EPF.EOD.SharesFloat(code)` Shares Float
 - `EPF.EOD.SharesOutstanding(code)` Shares Outstanding
-- `EPF.EOD.SharesOutstanding.Annual(code, year)` Shares Outstanding: Annual
-- `EPF.EOD.SharesOutstanding.Quarterly(code, year, quarter)` Shares Outstanding: Quarterly
+- `EPF.EOD.SharesOutstanding.Annual(code, year)` Shares Outstanding: Annual. Example: `=EPF.EOD.SharesOutstanding.Annual("MSFT.US", 2025)`
+- `EPF.EOD.SharesOutstanding.Quarterly(code, year, quarter)` Shares Outstanding: Quarterly. Example: `=EPF.EOD.SharesOutstanding.Quarterly("AAPL.US", 2025, 3)`
 - `EPF.EOD.SharesShort(code)` Shares Short
 - `EPF.EOD.SharesShortPriorMonth(code)` Shares Short Prior Month
 - `EPF.EOD.ShortPercentFloat(code)` Short Percent Float. Returns a decimal (0.05 = 5%)
@@ -119,4 +119,4 @@ User Guide: https://www.excelpricefeed.com/userguide/eod-historical-data/stocks-
 
 User Guide: https://www.excelpricefeed.com/userguide/eod-historical-data/historical-price-data
 
-- `EPF.EOD.HistoricDatePeriod(code, resolution, startDate, endDate, order, includeHeaders)` EOD Historical Data download historic data
+- `EPF.EOD.HistoricDatePeriod(code, resolution, startDate, endDate, order, includeHeaders)` EOD Historical Data download historic data. Example: `=EPF.EOD.HistoricDatePeriod("AAPL.US", "d", "1 May 2025", "1 Jun 2025", "DESC", 1)`

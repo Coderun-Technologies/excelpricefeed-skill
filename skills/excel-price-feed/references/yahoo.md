@@ -162,26 +162,26 @@ User Guide: https://www.excelpricefeed.com/userguide/excel-formula-yahoo-finance
 
 User Guide: https://www.excelpricefeed.com/userguide/excel-array-formulas-yahoo-finance
 
-- `EPF.Yahoo.DividendsDatePeriod(ticker, startDate, endDate, order, includeHeaders)` Yahoo Finance download historic dividends
+- `EPF.Yahoo.DividendsDatePeriod(ticker, startDate, endDate, order, includeHeaders)` Yahoo Finance download historic dividends. Example: `=EPF.Yahoo.DividendsDatePeriod("AAPL","1 Jan 2025",EPF.Dates.Now.Local(),"DESC",1)`
 - `EPF.Yahoo.Historic1HourLookback(ticker, numDataPoints, includeHeaders, [includePrePost])` Yahoo Finance historic 1 hour data
-- `EPF.Yahoo.Historic1MinuteLookback(ticker, numDataPoints, order, includeHeaders, [includePrePost])` Yahoo Finance historic minute data
+- `EPF.Yahoo.Historic1MinuteLookback(ticker, numDataPoints, order, includeHeaders, [includePrePost])` Yahoo Finance historic minute data. Example: `=EPF.Yahoo.Historic1MinuteLookback("NVDA",60,"DESC",1,0)`
 - `EPF.Yahoo.Historic5MinuteLookback(ticker, numDataPoints, order, includeHeaders, [includePrePost])` Yahoo Finance historic 5 minute data
-- `EPF.Yahoo.HistoricDailyLookback(ticker, numDataPoints, order, includeHeaders)` Yahoo Finance historic daily lookback
-- `EPF.Yahoo.HistoricDailyLookbackAdjustedClose(ticker, numDataPoints, order, includeHeaders)` Yahoo Finance historic daily adjusted close only
-- `EPF.Yahoo.HistoricDailyLookbackClose(ticker, numDataPoints, order, includeHeaders)` Yahoo Finance historic daily close only
+- `EPF.Yahoo.HistoricDailyLookback(ticker, numDataPoints, order, includeHeaders)` Yahoo Finance historic daily lookback. Example: `=EPF.Yahoo.HistoricDailyLookback("GOOGL",50,"DESC",1)`
+- `EPF.Yahoo.HistoricDailyLookbackAdjustedClose(ticker, numDataPoints, order, includeHeaders)` Yahoo Finance historic daily adjusted close only. Example: `=EPF.Yahoo.HistoricDailyLookbackAdjustedClose("SPY",10,"DESC",1)`
+- `EPF.Yahoo.HistoricDailyLookbackClose(ticker, numDataPoints, order, includeHeaders)` Yahoo Finance historic daily close only. Example: `=EPF.Yahoo.HistoricDailyLookbackClose("INTC",5,"DESC",1)`
 - `EPF.Yahoo.HistoricDailyWeeklyMonthly(ticker, startDate, endDate, order, includeHeaders)` Yahoo Finance historic daily/weekly/monthly data. Example: `=EPF.Yahoo.HistoricDailyWeeklyMonthly("AAPL","1 Oct 2025","15 Nov 2025", "DESC", 1)`
-- `EPF.Yahoo.HistoricDatePeriod(ticker, resolution, startDate, endDate, [order], [includeHeaders], [includePrePost])` Yahoo Finance download historic data
-- `EPF.Yahoo.HistoricIntraday(ticker, resolution, Date, includePrePost, order, includeHeaders)` Yahoo Finance download historic intraday data
-- `EPF.Yahoo.HistoricLookbackDailyWeeklyMonthly(ticker, requestedNumDays, order, includeHeaders)` Yahoo Finance historic daily data
-- `EPF.Yahoo.Splits.DatePeriod(ticker, startDate, endDate, order, includeHeaders)` Yahoo Finance download stock split data
+- `EPF.Yahoo.HistoricDatePeriod(ticker, resolution, startDate, endDate, [order], [includeHeaders], [includePrePost])` Yahoo Finance download historic data. Example: `=EPF.Yahoo.HistoricDatePeriod("AAPL","Weekly","1 Jan 2025","29 Jan 2025", "ASC", 0)`
+- `EPF.Yahoo.HistoricIntraday(ticker, resolution, Date, includePrePost, order, includeHeaders)` Yahoo Finance download historic intraday data. Example: `=EPF.Yahoo.HistoricIntraday("^IXIC","1 Min",EPF.Dates.Now.Local(),0,"DESC",1)`
+- `EPF.Yahoo.HistoricLookbackDailyWeeklyMonthly(ticker, requestedNumDays, order, includeHeaders)` Yahoo Finance historic daily data. Example: `=EPF.Yahoo.HistoricLookbackDailyWeeklyMonthly("AAPL",30,"DESC",1)`
+- `EPF.Yahoo.Splits.DatePeriod(ticker, startDate, endDate, order, includeHeaders)` Yahoo Finance download stock split data. Example: `=EPF.Yahoo.Splits.DatePeriod("AAPL","1 Jan 2000",EPF.Dates.Now.Local(),"DESC",1)`
 
 ## Options chains: array formulas (spill)
 
 User Guide: https://www.excelpricefeed.com/userguide/excel-formula-yahoo-finance/options-chain
 
-- `EPF.Yahoo.OptionsChain.ExpiryDates(ticker)` Yahoo options chain expiry dates
-- `EPF.Yahoo.OptionsChain.List(ticker, expiryDate)` Yahoo options chain list
-- `EPF.Yahoo.OptionsChain.Straddle(ticker, expiryDate)` Yahoo options chain straddle
+- `EPF.Yahoo.OptionsChain.ExpiryDates(ticker)` Yahoo options chain expiry dates. Example: `=EPF.Yahoo.OptionsChain.ExpiryDates("AAPL")`
+- `EPF.Yahoo.OptionsChain.List(ticker, expiryDate)` Yahoo options chain list. Example: `=EPF.Yahoo.OptionsChain.List("TSLA")`
+- `EPF.Yahoo.OptionsChain.Straddle(ticker, expiryDate)` Yahoo options chain straddle. Example: `=EPF.Yahoo.OptionsChain.Straddle("TSLA", "15 Jan 2027")`
 
 ## Single option contracts
 
@@ -196,9 +196,9 @@ User Guide: https://www.excelpricefeed.com/userguide/excel-formula-yahoo-finance
 
 User Guide: https://www.excelpricefeed.com/userguide/excel-formula-yahoo-finance/news
 
-- `EPF.Yahoo.News(ticker)` Yahoo News
-- `EPF.Yahoo.News.Headline(ticker, headlineIndex)` Yahoo News Headline Only for article index
-- `EPF.Yahoo.News.Headlines(ticker)` Yahoo News Headlines Only
+- `EPF.Yahoo.News(ticker)` Yahoo News. Example: `=EPF.Yahoo.News("TSLA")`
+- `EPF.Yahoo.News.Headline(ticker, headlineIndex)` Yahoo News Headline Only for article index. Example: `=EPF.Yahoo.News.Headline("AAPL",0)`
+- `EPF.Yahoo.News.Headlines(ticker)` Yahoo News Headlines Only. Example: `=EPF.Yahoo.News.Headlines("AAPL")`
 
 ## Other Yahoo formulas
 

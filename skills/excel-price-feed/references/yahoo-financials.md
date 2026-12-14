@@ -253,8 +253,8 @@ User Guide: https://www.excelpricefeed.com/userguide/excel-formula-yahoo-finance
 - `EPF.Yahoo.EPSTrend.90DaysAgo.Quarter(ticker, quarter)` Yahoo EPS Trend 90 Days ago quarter
 - `EPF.Yahoo.EPSTrend.Current.Annual(ticker, year)` Yahoo EPS Trend current annual. Example: `=EPF.Yahoo.EPSTrend.Current.Annual("MSFT",1)`
 - `EPF.Yahoo.EPSTrend.Current.Quarter(ticker, quarter)` Yahoo EPS Trend current quarter
-- `EPF.Yahoo.Estimate.Date.Annual(ticker, year)` Yahoo annual estimate date
-- `EPF.Yahoo.Estimate.Date.Quarter(ticker, quarter)` Yahoo annual estimate date
+- `EPF.Yahoo.Estimate.Date.Annual(ticker, year)` Yahoo annual estimate date. Example: `=EPF.Yahoo.Estimate.Date.Annual("AAPL",0)`
+- `EPF.Yahoo.Estimate.Date.Quarter(ticker, quarter)` Yahoo annual estimate date. Example: `=EPF.Yahoo.Estimate.Date.Quarter("AAPL",0)`
 - `EPF.Yahoo.Growth.Estimate.Annual(ticker, year)` Yahoo annual growth estimate. Returns a decimal (0.05 = 5%). Example: `=EPF.Yahoo.Growth.Estimate.Annual("AAPL",0)`
 - `EPF.Yahoo.Growth.Estimate.Quarter(ticker, quarter)` Yahoo quarter growth estimate. Returns a decimal (0.05 = 5%)
 - `EPF.Yahoo.Revenue.Estimate.Average.Annual(ticker, year)` Yahoo annual revenue estimate average. Example: `=EPF.Yahoo.Revenue.Estimate.Average.Annual("TSLA",1)`
