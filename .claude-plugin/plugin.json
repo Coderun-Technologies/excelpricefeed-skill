@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "excel-price-feed",
   "displayName": "Excel Price Feed",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Build live market-data spreadsheets with Excel Price Feed (=EPF. formulas): live and historical prices, fundamentals, FX, options, FRED, Interactive Brokers and IG data in Excel.",
   "author": {
     "name": "Coderun Technologies",
@@ -14,7 +14,7 @@
   "keywords": ["excel", "market-data", "finance", "spreadsheets", "stocks", "fx", "options"],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://www.excelpricefeed.com/userguide",
-  "supportUrl": "https://www.excelpricefeed.com/userguide/troubleshooting",
+  "supportUrl": "https://www.excelpricefeed.com/userguide/claude-skill-setup",
   "privacyPolicyUrl": "https://www.excelpricefeed.com/privacy",
   "termsOfServiceUrl": "https://www.excelpricefeed.com/terms"
 }
