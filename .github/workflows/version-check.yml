@@ -1,6 +1,6 @@
 # Checks the skill version on every PR (issue #26):
-# - .claude-plugin/plugin.json "version" and SKILL.md metadata.version must match;
-# - a PR that changes skills/ must raise the version above master's.
+# - plugins/excel-price-feed/.claude-plugin/plugin.json "version" and SKILL.md metadata.version must match;
+# - a PR that changes plugins/excel-price-feed/skills/ must raise the version above master's.
 # Fix with: node scripts/version.mjs bump <patch|minor|major>
 
 name: Version check

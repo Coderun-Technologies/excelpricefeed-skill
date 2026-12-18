@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "excel-price-feed",
-      "source": "./",
+      "source": "./plugins/excel-price-feed",
       "category": "finance"
     }
   ]
