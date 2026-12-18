@@ -17,8 +17,8 @@ on:
   push:
     branches: [master]
     paths:
-      - 'skills/excel-price-feed/**'
-      - '.claude-plugin/plugin.json'
+      - 'plugins/excel-price-feed/skills/excel-price-feed/**'
+      - 'plugins/excel-price-feed/.claude-plugin/plugin.json'
       - '.github/workflows/release.yml'
   workflow_dispatch:
 
@@ -68,7 +68,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           mkdir -p dist
-          (cd skills && zip -r -X -q "../dist/excel-price-feed-skill-$VERSION.zip" excel-price-feed -x '*.DS_Store')
+          (cd plugins/excel-price-feed/skills && zip -r -X -q "$GITHUB_WORKSPACE/dist/excel-price-feed-skill-$VERSION.zip" excel-price-feed -x '*.DS_Store')
           cp "dist/excel-price-feed-skill-$VERSION.zip" dist/excel-price-feed-skill.zip
           unzip -l dist/excel-price-feed-skill.zip
           unzip -l dist/excel-price-feed-skill.zip | grep -q ' excel-price-feed/SKILL.md$'

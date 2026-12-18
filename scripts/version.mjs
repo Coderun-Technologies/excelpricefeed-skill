@@ -1,6 +1,9 @@
 // Keeps the skill's version in step in its two places:
-//   .claude-plugin/plugin.json          "version"            the source of truth (Claude Code updates on change)
-//   skills/excel-price-feed/SKILL.md    metadata.version     the copy that travels inside the uploaded ZIP
+//   plugins/excel-price-feed/.claude-plugin/plugin.json          "version"          the source of truth (Claude Code updates on change)
+//   plugins/excel-price-feed/skills/excel-price-feed/SKILL.md    metadata.version   the copy that travels inside the uploaded ZIP
+//
+// The plugin lives in plugins/excel-price-feed so that folder can be submitted to the Claude directory on its own:
+// the directory rejects scripts, workflows and CLAUDE.md, which stay outside it.
 //
 // Usage (from the repo root, no npm packages needed):
 //   node scripts/version.mjs                    print the version
@@ -8,7 +11,7 @@
 //                                              bump it in both files and print the new version
 //   node scripts/version.mjs set <x.y.z>        set it in both files
 //   node scripts/version.mjs check [baseRef]    fail if the two files disagree; with baseRef (e.g. origin/master),
-//                                              also fail if skills/ changed since baseRef and the version did not go up
+//                                              also fail if the plugin's skills/ changed since baseRef and the version did not go up
 //
 // Rules (issue #26): the regenerate workflow in excelpricefeed-web bumps the patch when it refreshes references/.
 // A person bumps the minor when changing SKILL.md, templates.md or adding a data source. The major only changes
@@ -20,8 +23,10 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PLUGIN = '.claude-plugin/plugin.json';
-const SKILL = 'skills/excel-price-feed/SKILL.md';
+const PLUGIN_DIR = 'plugins/excel-price-feed';
+const PLUGIN = `${PLUGIN_DIR}/.claude-plugin/plugin.json`;
+const SKILLS = `${PLUGIN_DIR}/skills/`;
+const SKILL = `${SKILLS}excel-price-feed/SKILL.md`;
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
 
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
@@ -83,13 +88,13 @@ function check(baseRef) {
   else if (sv !== pv) errors.push(`${SKILL} metadata.version is ${sv} but ${PLUGIN} version is ${pv}. Set both with: node scripts/version.mjs set ${pv}`);
 
   if (baseRef && !errors.length) {
-    const changed = git('diff', '--name-only', `${baseRef}...HEAD`, '--', 'skills/').trim();
+    const changed = git('diff', '--name-only', `${baseRef}...HEAD`, '--', SKILLS).trim();
     if (changed) {
       let base;
       try { base = pluginVersion(git('show', `${baseRef}:${PLUGIN}`)); } catch { base = undefined; }
       if (base && compare(pv, base) <= 0) {
         errors.push(
-          `skills/ changed since ${baseRef} but the version is still ${pv} (was ${base}).\n` +
+          `${SKILLS} changed since ${baseRef} but the version is still ${pv} (was ${base}).\n` +
           '  Bump it: node scripts/version.mjs bump minor   (SKILL.md, templates.md, new data source)\n' +
           '           node scripts/version.mjs bump patch   (small fixes; the regenerate workflow does this itself)');
       }
