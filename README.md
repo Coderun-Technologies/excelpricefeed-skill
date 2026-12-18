@@ -7,16 +7,23 @@ Interactive Brokers and IG data.
 ## Layout
 
 ```
-.claude-plugin/plugin.json      Plugin manifest (name, version, links for the Claude directory listing)
-.claude-plugin/marketplace.json Marketplace file, so this repo can be added as a plugin marketplace
-assets/icon.png                 Icon for the Claude directory listing
-skills/excel-price-feed/
-  SKILL.md                      Instructions Claude reads first
-  templates.md                  Spreadsheet layouts
-  references/*.md               Formula reference, one file per data source (generated)
-scripts/version.mjs             Reads, bumps and checks the version (see Versioning)
-.github/workflows/              Version check on PRs; publishes the skill ZIP as a release (see Releasing)
+.claude-plugin/marketplace.json    Marketplace file, so this repo can be added as a plugin marketplace
+plugins/excel-price-feed/          The plugin, the folder that is submitted to the Claude directory
+  .claude-plugin/plugin.json       Plugin manifest (name, version, links for the Claude directory listing)
+  assets/icon.png                  Icon for the Claude directory listing
+  skills/excel-price-feed/
+    SKILL.md                       Instructions Claude reads first
+    templates.md                   Spreadsheet layouts
+    references/*.md                Formula reference, one file per data source (generated)
+  README.md, LICENSE               Shown with the plugin
+scripts/version.mjs                Reads, bumps and checks the version (see Versioning)
+.github/workflows/                 Version check on PRs; publishes the skill ZIP as a release (see Releasing)
 ```
+
+The plugin sits in its own folder because the Claude directory only accepts Markdown, text, JSON, YAML and images
+from organizations that are not Verified, and rejects `CLAUDE.md`. Scripts, workflows and `CLAUDE.md` stay at the repo
+root, outside the folder that is submitted. Keep it that way: put only Markdown, JSON and images in
+`plugins/excel-price-feed/`, and never a command that runs a file.
 
 ## Install
 
@@ -43,8 +50,8 @@ While this repo is private, only people with access to it can install from it.
 
 The version (semver, `x.y.z`) is kept in two places that must match:
 
-- `version` in `.claude-plugin/plugin.json`, the source of truth. Claude Code users stay on their installed copy until it changes.
-- `metadata.version` in the frontmatter of `skills/excel-price-feed/SKILL.md`. This copy travels inside the uploaded ZIP,
+- `version` in `plugins/excel-price-feed/.claude-plugin/plugin.json`, the source of truth. Claude Code users stay on their installed copy until it changes.
+- `metadata.version` in the frontmatter of `plugins/excel-price-feed/skills/excel-price-feed/SKILL.md`. This copy travels inside the uploaded ZIP,
   so anyone can tell which version a claude.ai skill is.
 
 Change it only with `node scripts/version.mjs`, which updates both files:
@@ -63,14 +70,14 @@ When to bump what:
 - **Minor:** in your PR, whenever you change `SKILL.md`, `templates.md` or add a data source.
 - **Major:** never automatic. Someone sets it on purpose in a PR. We stay on `0.x` until the public release, which is `1.0.0`.
 
-The **Version check** workflow fails a PR when the two files disagree, or when it changes `skills/` without raising the
+The **Version check** workflow fails a PR when the two files disagree, or when it changes the plugin's `skills/` without raising the
 version above `master`'s.
 
 ## Releasing
 
 ### Skill ZIP (GitHub Releases)
 
-The **Release skill ZIP** workflow (`.github/workflows/release.yml`) publishes a GitHub release whenever `skills/` or
+The **Release skill ZIP** workflow (`.github/workflows/release.yml`) publishes a GitHub release whenever the plugin's `skills/` or
 `plugin.json` changes on `master` with a version that has no release yet. You can also run it from the Actions tab.
 Release `v<version>` attaches two copies of the same ZIP (the `excel-price-feed` folder at the ZIP root):
 
@@ -87,15 +94,17 @@ repo is public.
 ### Plugin and directory listing
 
 1. Make sure the version is bumped (see Versioning).
-2. Run `claude plugin validate --strict .` from the repo root. It should print `Validation passed`.
+2. Run `claude plugin validate --strict plugins/excel-price-feed` and `claude plugin validate --strict .` from the repo
+   root. Both should print `Validation passed`.
 3. To submit or update the directory listing, use the developer portal at https://claude.ai/directory/manage
-   (see https://code.claude.com/docs/en/plugins/publish). The portal runs extra checks that the CLI does not.
+   (see https://code.claude.com/docs/en/plugins/publish) and submit the `plugins/excel-price-feed` folder, not the
+   repo root. The portal runs extra checks that the CLI does not.
 
-`.mcp.json` pointing at the remote MCP server will be added here once that server exists.
+`.mcp.json` pointing at the remote MCP server will be added to `plugins/excel-price-feed/` once that server exists.
 
 ## Updating the formula reference
 
-Do not edit `skills/excel-price-feed/references/*.md` by hand. They are generated from the formula catalog by
+Do not edit `plugins/excel-price-feed/skills/excel-price-feed/references/*.md` by hand. They are generated from the formula catalog by
 `epf-mcp/scripts/build-skill.mjs` in the `excelpricefeed-web` repo, which reads the add-in source and the User Guide.
 See `epf-mcp/MAINTAINING.md` there. `SKILL.md` and `templates.md` are written by hand and are edited here.
 
