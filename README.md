@@ -10,7 +10,7 @@ Interactive Brokers and IG data.
 .claude-plugin/marketplace.json    Marketplace file, so this repo can be added as a plugin marketplace
 plugins/excel-price-feed/          The plugin, the folder that is submitted to the Claude directory
   .claude-plugin/plugin.json       Plugin manifest (name, version, links for the Claude directory listing)
-  assets/icon.png                  Icon for the Claude directory listing
+  .claude-plugin/icon.png          Icon for the Claude directory listing
   skills/excel-price-feed/
     SKILL.md                       Instructions Claude reads first
     templates.md                   Spreadsheet layouts
