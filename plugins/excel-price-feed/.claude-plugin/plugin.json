@@ -12,7 +12,7 @@
   "repository": "https://github.com/Coderun-Technologies/excelpricefeed-skill",
   "license": "MIT",
   "keywords": ["excel", "market-data", "finance", "spreadsheets", "stocks", "fx", "options"],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.excelpricefeed.com/userguide",
   "supportUrl": "https://www.excelpricefeed.com/userguide/troubleshooting",
   "privacyPolicyUrl": "https://www.excelpricefeed.com/privacy",
