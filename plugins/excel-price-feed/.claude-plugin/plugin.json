@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "excel-price-feed",
   "displayName": "Excel Price Feed by Coderun",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Build live market-data spreadsheets with Excel Price Feed (=EPF. formulas): live and historical prices, fundamentals, FX, options, FRED, Interactive Brokers and IG data in Excel.",
   "author": {
     "name": "Coderun Technologies",
