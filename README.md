@@ -65,8 +65,9 @@ What it doesn't do:
 
 ## Contributing
 
-Pull requests for `SKILL.md` and `templates.md` are welcome. The files in `references/` are generated, so a pull request
-that edits them would be overwritten; open an issue instead. The rest of this page is for people working on the skill.
+We don't take outside pull requests. If something is wrong or missing, please
+[open an issue](https://github.com/Coderun-Technologies/excelpricefeed-skill/issues) and we'll make the change ourselves.
+The rest of this page is for the people who maintain the skill.
 
 ## Layout
 
