@@ -4,26 +4,37 @@ A Claude skill for building live market-data spreadsheets with [Excel Price Feed
 the Windows Excel add-in that adds `=EPF.` formulas for live and historical prices, fundamentals, FX, options, FRED,
 Interactive Brokers and IG data.
 
-## Layout
+## What it does
 
-```
-.claude-plugin/marketplace.json    Marketplace file, so this repo can be added as a plugin marketplace
-plugins/excel-price-feed/          The plugin, the folder that is submitted to the Claude directory
-  .claude-plugin/plugin.json       Plugin manifest (name, version, links for the Claude directory listing)
-  .claude-plugin/icon.png          Icon for the Claude directory listing
-  skills/excel-price-feed/
-    SKILL.md                       Instructions Claude reads first
-    templates.md                   Spreadsheet layouts
-    references/*.md                Formula reference, one file per data source (generated)
-  README.md, LICENSE               Shown with the plugin
-scripts/version.mjs                Reads, bumps and checks the version (see Versioning)
-.github/workflows/                 Version check on PRs; publishes the skill ZIP as a release (see Releasing)
-```
+Ask Claude for a spreadsheet in plain words, for example "Build a watchlist for AAPL, MSFT and VOD.L with price, % change
+today and dividend yield". Claude uses the skill to:
 
-The plugin sits in its own folder because the Claude directory only accepts Markdown, text, JSON, YAML and images
-from organizations that are not Verified, and rejects `CLAUDE.md`. Scripts, workflows and `CLAUDE.md` stay at the repo
-root, outside the folder that is submitted. Keep it that way: put only Markdown, JSON and images in
-`plugins/excel-price-feed/`, and never a command that runs a file.
+- write live `=EPF.` formulas instead of pasting prices, using only formulas that exist in the add-in;
+- lay out the sheet, with templates for portfolio and dividend trackers, FX and markets dashboards, technical analysis,
+  Interactive Brokers portfolios and option Greeks, FRED macro data and IG prices;
+- tell you what the sheet needs before it will work, such as a broker connection or an API key.
+
+What it doesn't do:
+
+- **Fetch data itself.** The Excel Price Feed add-in does that, once the formulas are in Excel.
+- **Trade.** The add-in's functions that place, change or close trades are left out on purpose.
+- **Give investment advice.** It builds the sheet; the decisions are yours.
+
+## Requirements
+
+- Microsoft Excel for Windows (desktop) with the [Excel Price Feed add-in](https://www.excelpricefeed.com/userguide/download)
+  installed. There is a 10-day free trial, and every plan includes every formula and data source. It doesn't run in Excel for
+  the web, Google Sheets or Excel for Mac, except [through Parallels](https://www.excelpricefeed.com/userguide/parallels-for-mac).
+- A Claude account, or Claude Code. The [setup guide](https://www.excelpricefeed.com/userguide/claude-skill-setup) lists the
+  Claude settings the skill needs.
+- For some data sources, your own account:
+
+| Data source | What you need |
+| --- | --- |
+| Yahoo Finance, FRED | Nothing |
+| Interactive Brokers | An IB account, logged in to Trader Workstation or IB Gateway |
+| IG | An IG account and an IG API key |
+| EODHD | An EODHD account and API key |
 
 ## Install
 
@@ -42,7 +53,42 @@ root, outside the folder that is submitted. Keep it that way: put only Markdown,
 
 - **Claude.ai / Claude Desktop / Cowork:** once the plugin is listed in the Claude directory, add it from there. Until then,
   download `excel-price-feed-skill.zip` from the [latest release](https://github.com/Coderun-Technologies/excelpricefeed-skill/releases/latest)
-  and upload it under Settings > Capabilities > Skills.
+  and upload it in Claude. The [setup guide](https://www.excelpricefeed.com/userguide/claude-skill-setup) has the steps.
+
+## Support and feedback
+
+- Setup help: the [setup guide](https://www.excelpricefeed.com/userguide/claude-skill-setup) and
+  [Troubleshooting](https://www.excelpricefeed.com/userguide/troubleshooting).
+- Questions about the add-in, its data or your subscription: the [Support Forum](https://groups.google.com/g/excel-price-feed).
+- A wrong formula, link or layout from the skill: [open an issue](https://github.com/Coderun-Technologies/excelpricefeed-skill/issues)
+  with your prompt, what Claude wrote and what you expected. Don't include API keys or account details.
+
+## Contributing
+
+Pull requests for `SKILL.md` and `templates.md` are welcome. The files in `references/` are generated, so a pull request
+that edits them would be overwritten; open an issue instead. The rest of this page is for people working on the skill.
+
+## Layout
+
+```
+.claude-plugin/marketplace.json    Marketplace file, so this repo can be added as a plugin marketplace
+plugins/excel-price-feed/          The plugin, the folder that is submitted to the Claude directory
+  .claude-plugin/plugin.json       Plugin manifest (name, version, links for the Claude directory listing)
+  .claude-plugin/icon.png          Icon for the Claude directory listing
+  skills/excel-price-feed/
+    SKILL.md                       Instructions Claude reads first
+    templates.md                   Spreadsheet layouts
+    references/*.md                Formula reference, one file per data source (generated)
+  README.md, LICENSE               Shown with the plugin
+CHANGELOG.md                       What changed in each version
+scripts/version.mjs                Reads, bumps and checks the version (see Versioning)
+.github/workflows/                 Version check on PRs; publishes the skill ZIP as a release (see Releasing)
+```
+
+The plugin sits in its own folder because the Claude directory only accepts Markdown, text, JSON, YAML and images
+from organizations that are not Verified, and rejects `CLAUDE.md`. Scripts, workflows and `CLAUDE.md` stay at the repo
+root, outside the folder that is submitted. Keep it that way: put only Markdown, JSON and images in
+`plugins/excel-price-feed/`, and never a command that runs a file.
 
 ## Versioning
 
@@ -63,7 +109,7 @@ node scripts/version.mjs set 1.0.0
 
 When to bump what:
 
-- **Patch:** the regenerate workflow in `excelpricefeed-web` bumps it itself in each `automation/regenerate-references` PR.
+- **Patch:** our automation bumps it itself in each `automation/regenerate-references` PR.
   Use it by hand only for small fixes.
 - **Minor:** in your PR, whenever you change `SKILL.md`, `templates.md` or add a data source.
 - **Major:** never automatic. Someone sets it on purpose in a PR. `1.0.0` is the first public release.
@@ -84,16 +130,19 @@ Release `v<version>` attaches two copies of the same ZIP (the `excel-price-feed`
   https://github.com/Coderun-Technologies/excelpricefeed-skill/releases/latest/download/excel-price-feed-skill.zip
   always serves the newest version.
 
-The website's `https://www.excelpricefeed.com/download/excel-price-feed-skill.zip` redirects to that link (a rule in
-`Web.config` in `excelpricefeed-web`). Link to the excelpricefeed.com address, keep the fixed asset name, and don't
-mark these releases as pre-releases, since `releases/latest` skips them.
+The website's `https://www.excelpricefeed.com/download/excel-price-feed-skill.zip` redirects to that link.
+Link to the excelpricefeed.com address, keep the fixed asset name, and don't mark these releases as pre-releases, since
+`releases/latest` skips them.
 
 ### Plugin and directory listing
 
-1. Make sure the version is bumped (see Versioning).
+1. In the PR, bump the version (see Versioning) and add an entry for it to [CHANGELOG.md](CHANGELOG.md).
 2. Run `claude plugin validate --strict plugins/excel-price-feed` and `claude plugin validate --strict .` from the repo
    root. Both should print `Validation passed`.
-3. To submit or update the directory listing, use the developer portal at https://claude.ai/directory/manage
+3. Merge to `master`. The release workflow tags `v<version>` and publishes the ZIP. Its notes are generated from the merged PRs;
+   add the changelog entry to them with **Edit** on the release page.
+4. Merge `master` into `production`.
+5. To submit or update the directory listing, use the developer portal at https://claude.ai/directory/manage
    (see https://code.claude.com/docs/en/plugins/publish) and submit the `plugins/excel-price-feed` folder, not the
    repo root. The portal runs extra checks that the CLI does not.
 
@@ -101,11 +150,12 @@ mark these releases as pre-releases, since `releases/latest` skips them.
 
 ## Updating the formula reference
 
-Do not edit `plugins/excel-price-feed/skills/excel-price-feed/references/*.md` by hand. They are generated from the formula catalog by
-`epf-mcp/scripts/build-skill.mjs` in the `excelpricefeed-web` repo, which reads the add-in source and the User Guide.
-See `epf-mcp/MAINTAINING.md` there. `SKILL.md` and `templates.md` are written by hand and are edited here.
+Do not edit `plugins/excel-price-feed/skills/excel-price-feed/references/*.md` by hand. They are generated from the
+add-in's source code and the [User Guide](https://www.excelpricefeed.com/userguide) by an automated job, which opens a pull request
+here from the `automation/regenerate-references` branch when something changes. The generator is in a private Coderun
+repository, so if a formula, description or link is wrong, open an issue and we will fix it at the source.
 
-The MCP server that lets Claude read and write the workbook lives in the `excelpricefeed-addin-win` repo.
+`SKILL.md` and `templates.md` are written by hand and are edited here.
 
 ## Licence
 
