@@ -94,8 +94,9 @@ jobs:
           cat > "$RUNNER_TEMP/install.md" <<EOF
           ## Install
 
-          To use it in Claude.ai, Claude Desktop or Cowork, download \`excel-price-feed-skill.zip\` below and upload it under
-          Settings > Capabilities > Skills. \`excel-price-feed-skill-$VERSION.zip\` is the same file with the version in its name.
+          To use it in Claude.ai, Claude Desktop or Cowork, download \`excel-price-feed-skill.zip\` below and follow the
+          [setup guide](https://www.excelpricefeed.com/userguide/claude-skill-setup).
+          \`excel-price-feed-skill-$VERSION.zip\` is the same file with the version in its name.
           In Claude Code, install the plugin instead (see the README).
           EOF
           cat "$RUNNER_TEMP/entry.md" "$RUNNER_TEMP/install.md" > "$RUNNER_TEMP/notes.md"

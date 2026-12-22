@@ -123,6 +123,28 @@ version above `master`'s.
 
 ## Releasing
 
+1. **Bump the version** in the pull request (see Versioning).
+2. **Update the changelog:** add an entry for the new version at the top of [CHANGELOG.md](CHANGELOG.md), with a heading in the
+   form `## x.y.z - YYYY-MM-DD`. The release notes are taken from it.
+3. **Validate:** run these from the repo root. All three should pass.
+
+   ```
+   node scripts/version.mjs check origin/master
+   claude plugin validate --strict .
+   claude plugin validate --strict --profile directory plugins/excel-price-feed
+   ```
+
+4. **Tag and release:** merge to `master`. The release workflow creates the tag `v<version>` and the GitHub release with the
+   ZIP, so don't create either by hand. Check that the new version is on the
+   [releases page](https://github.com/Coderun-Technologies/excelpricefeed-skill/releases).
+5. **Update the directory:** merge `master` into `production`. Then open the plugin in the
+   [developer portal](https://claude.ai/directory/manage), select **Check for new commits**, wait until the new version has
+   passed its checks, and publish it. The portal runs extra checks that the command line doesn't. See
+   [Submit your plugin](https://claude.com/docs/plugins/submit).
+
+Pull requests from the regenerate automation bump the version themselves and have no changelog entry. Add one before merging if
+the change matters to users; otherwise the release notes list the merged pull requests.
+
 ### Skill ZIP (GitHub Releases)
 
 The **Release skill ZIP** workflow (`.github/workflows/release.yml`) publishes a GitHub release whenever the plugin's `skills/` or
@@ -138,18 +160,9 @@ The website's `https://www.excelpricefeed.com/download/excel-price-feed-skill.zi
 Link to the excelpricefeed.com address, keep the fixed asset name, and don't mark these releases as pre-releases, since
 `releases/latest` skips them.
 
-### Plugin and directory listing
+### Directory submission
 
-1. In the PR, bump the version (see Versioning) and add an entry for it to [CHANGELOG.md](CHANGELOG.md).
-2. Run `claude plugin validate --strict plugins/excel-price-feed` and `claude plugin validate --strict .` from the repo
-   root. Both should print `Validation passed`.
-3. Merge to `master`. The release workflow tags `v<version>` and publishes the ZIP. Its notes are the
-   version's changelog entry, or a list of the merged PRs if it has none (as with automatic patch bumps).
-4. Merge `master` into `production`.
-5. To submit or update the directory listing, use the developer portal at https://claude.ai/directory/manage
-   (see https://code.claude.com/docs/en/plugins/publish) and submit the `plugins/excel-price-feed` folder, not the
-   repo root. The portal runs extra checks that the CLI does not.
-
+The plugin is submitted as the `plugins/excel-price-feed` folder, not the repo root.
 `.mcp.json` pointing at the remote MCP server will be added to `plugins/excel-price-feed/` once that server exists.
 
 ## Updating the formula reference
