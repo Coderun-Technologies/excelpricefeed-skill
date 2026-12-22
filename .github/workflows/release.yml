@@ -4,6 +4,8 @@
 # when this file changes (so merging it publishes the current version straight away), and on demand from the Actions tab. If a release for the current version already exists it does nothing, so
 # re-running it is safe.
 #
+# The release notes are the version's entry in CHANGELOG.md, or are generated from the merged PRs if it has none.
+#
 # Each release v<version> attaches two copies of the same ZIP:
 #   excel-price-feed-skill-<version>.zip   the versioned copy
 #   excel-price-feed-skill.zip             fixed name, so this link always serves the newest release:
@@ -80,13 +82,24 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
           TAG: ${{ steps.version.outputs.tag }}
         run: |
-          cat > "$RUNNER_TEMP/notes.md" <<EOF
-          Excel Price Feed skill $VERSION.
+          # The version's entry in CHANGELOG.md: everything between its "## x.y.z - date" heading and the next "## ".
+          awk -v v="$VERSION" '/^## /{found = ($2 == v); next} found' CHANGELOG.md > "$RUNNER_TEMP/entry.md"
+          if grep -q '[^[:space:]]' "$RUNNER_TEMP/entry.md"; then
+            generate=()
+          else
+            # Regenerate PRs bump the patch version without a changelog entry.
+            echo "No CHANGELOG.md entry for $VERSION, using notes generated from the merged PRs." | tee -a "$GITHUB_STEP_SUMMARY"
+            generate=(--generate-notes)
+          fi
+          cat > "$RUNNER_TEMP/install.md" <<EOF
+          ## Install
 
-          To use it in Claude.ai, Claude Desktop or Cowork, download \`excel-price-feed-skill.zip\` below and upload it under
-          Settings > Capabilities > Skills. \`excel-price-feed-skill-$VERSION.zip\` is the same file with the version in its name.
+          To use it in Claude.ai, Claude Desktop or Cowork, download \`excel-price-feed-skill.zip\` below and follow the
+          [setup guide](https://www.excelpricefeed.com/userguide/claude-skill-setup).
+          \`excel-price-feed-skill-$VERSION.zip\` is the same file with the version in its name.
           In Claude Code, install the plugin instead (see the README).
           EOF
+          cat "$RUNNER_TEMP/entry.md" "$RUNNER_TEMP/install.md" > "$RUNNER_TEMP/notes.md"
           gh release create "$TAG" \
             "dist/excel-price-feed-skill-$VERSION.zip" \
             dist/excel-price-feed-skill.zip \
@@ -94,7 +107,7 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "Excel Price Feed skill $VERSION" \
             --notes-file "$RUNNER_TEMP/notes.md" \
-            --generate-notes \
+            "${generate[@]}" \
             --latest
           url=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url)
           echo "Published $TAG: $url" | tee -a "$GITHUB_STEP_SUMMARY"

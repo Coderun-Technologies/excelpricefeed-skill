@@ -1,0 +1,57 @@
+name: Something is wrong
+description: Claude wrote a wrong formula, link, layout or answer, or the skill doesn't install.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please don't include API keys, account numbers or anything else private.
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What did you ask Claude, or which step failed?
+      description: Paste your prompt if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you get?
+      description: The formula, link or answer Claude gave, and any error Excel shows, such as `#NAME?` or `#SPILL!`.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Where do you use the skill?
+      options:
+        - Claude Desktop or claude.ai
+        - Claude for Excel
+        - Cowork
+        - Claude Code
+        - Somewhere else
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Which data source is it about?
+      options:
+        - Not about a data source
+        - Yahoo Finance
+        - Interactive Brokers
+        - IG
+        - EODHD
+        - FRED
+        - Technical indicators or option pricing
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      description: It is on the `version` line near the top of `SKILL.md`. Leave this empty if you can't find it.
+      placeholder: "1.0.0"
