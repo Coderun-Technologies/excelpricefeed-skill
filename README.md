@@ -143,8 +143,8 @@ Link to the excelpricefeed.com address, keep the fixed asset name, and don't mar
 1. In the PR, bump the version (see Versioning) and add an entry for it to [CHANGELOG.md](CHANGELOG.md).
 2. Run `claude plugin validate --strict plugins/excel-price-feed` and `claude plugin validate --strict .` from the repo
    root. Both should print `Validation passed`.
-3. Merge to `master`. The release workflow tags `v<version>` and publishes the ZIP. Its notes are generated from the merged PRs;
-   add the changelog entry to them with **Edit** on the release page.
+3. Merge to `master`. The release workflow tags `v<version>` and publishes the ZIP. Its notes are the
+   version's changelog entry, or a list of the merged PRs if it has none (as with automatic patch bumps).
 4. Merge `master` into `production`.
 5. To submit or update the directory listing, use the developer portal at https://claude.ai/directory/manage
    (see https://code.claude.com/docs/en/plugins/publish) and submit the `plugins/excel-price-feed` folder, not the
