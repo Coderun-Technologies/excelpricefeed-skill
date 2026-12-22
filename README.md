@@ -44,8 +44,6 @@ root, outside the folder that is submitted. Keep it that way: put only Markdown,
   download `excel-price-feed-skill.zip` from the [latest release](https://github.com/Coderun-Technologies/excelpricefeed-skill/releases/latest)
   and upload it under Settings > Capabilities > Skills.
 
-While this repo is private, only people with access to it can install from it.
-
 ## Versioning
 
 The version (semver, `x.y.z`) is kept in two places that must match:
@@ -68,7 +66,7 @@ When to bump what:
 - **Patch:** the regenerate workflow in `excelpricefeed-web` bumps it itself in each `automation/regenerate-references` PR.
   Use it by hand only for small fixes.
 - **Minor:** in your PR, whenever you change `SKILL.md`, `templates.md` or add a data source.
-- **Major:** never automatic. Someone sets it on purpose in a PR. We stay on `0.x` until the public release, which is `1.0.0`.
+- **Major:** never automatic. Someone sets it on purpose in a PR. `1.0.0` is the first public release.
 
 The **Version check** workflow fails a PR when the two files disagree, or when it changes the plugin's `skills/` without raising the
 version above `master`'s.
@@ -88,8 +86,7 @@ Release `v<version>` attaches two copies of the same ZIP (the `excel-price-feed`
 
 The website's `https://www.excelpricefeed.com/download/excel-price-feed-skill.zip` redirects to that link (a rule in
 `Web.config` in `excelpricefeed-web`). Link to the excelpricefeed.com address, keep the fixed asset name, and don't
-mark these releases as pre-releases, since `releases/latest` skips them. The links only work for everyone once this
-repo is public.
+mark these releases as pre-releases, since `releases/latest` skips them.
 
 ### Plugin and directory listing
 
