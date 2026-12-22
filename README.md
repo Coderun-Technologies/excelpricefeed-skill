@@ -66,7 +66,8 @@ What it doesn't do:
 ## Contributing
 
 We don't take outside pull requests. If something is wrong or missing, please
-[open an issue](https://github.com/Coderun-Technologies/excelpricefeed-skill/issues) and we'll make the change ourselves.
+[open an issue](https://github.com/Coderun-Technologies/excelpricefeed-skill/issues/new/choose) and we'll make the change
+ourselves. See [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md) for security problems.
 The rest of this page is for the people who maintain the skill.
 
 ## Layout
@@ -82,6 +83,8 @@ plugins/excel-price-feed/          The plugin, the folder that is submitted to t
     references/*.md                Formula reference, one file per data source (generated)
   README.md, LICENSE               Shown with the plugin
 CHANGELOG.md                       What changed in each version
+CONTRIBUTING.md, SECURITY.md       How to report problems
+.github/ISSUE_TEMPLATE/            Forms for new issues
 scripts/version.mjs                Reads, bumps and checks the version (see Versioning)
 .github/workflows/                 Version check on PRs; publishes the skill ZIP as a release (see Releasing)
 ```

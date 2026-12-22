@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup guide
+    url: https://www.excelpricefeed.com/userguide/claude-skill-setup
+    about: How to install the skill and use it in Claude Desktop, claude.ai, Claude for Excel and Claude Code.
+  - name: Questions about the add-in
+    url: https://groups.google.com/g/excel-price-feed
+    about: Ask about the Excel Price Feed add-in, its data or your subscription in the Support Forum.
+  - name: Report a security problem privately
+    url: https://github.com/Coderun-Technologies/excelpricefeed-skill/security/advisories/new
+    about: Please don't open a public issue for a security problem.
