@@ -2,7 +2,7 @@
 name: excel-price-feed
 description: Build live market-data spreadsheets with Excel Price Feed (=EPF. formulas). Use for live or historical prices, fundamentals, FX, options, FRED, Interactive Brokers or IG data in Excel.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Building spreadsheets with Excel Price Feed
@@ -14,10 +14,10 @@ Excel Price Feed (EPF) is an add-in for Windows desktop Excel. It adds about 700
 1. **Write formulas, not values.** Put `=EPF.` formulas in the cells. Never paste prices or figures you looked up yourself into a sheet the user expects to update. If you need to show a number in the chat, say that it comes from the formula once Excel calculates it.
 2. **Only use formulas that exist.** Use only names and argument orders from this skill and its `references/` files. If you can't find a formula for what the user wants, say so; don't invent one. Look up the exact signature in the right reference file before writing a formula you haven't used in this conversation.
 3. **Keep inputs in cells.** Put tickers, dates and settings in their own cells and reference them (`=EPF.Yahoo.Price($A2)`), so the user can change a ticker without editing formulas. Lay out one row per instrument and one column per field, with a header row.
-4. **Pick the data source the user has.** Every plan (the free trial, Non-Professional and Professional) includes every data source and every formula; the plans differ only in who may buy them, not in features. For which plan a user qualifies for and what each costs, link the Pricing page: https://www.excelpricefeed.com/pricing (not the manage subscription page, which only covers managing an existing subscription). What a source needs is on the user's side: Yahoo Finance and FRED need nothing. Interactive Brokers (IB) needs the user's own IB account, logged in to Trader Workstation (TWS) or IB Gateway. IG needs the user's own IG account and IG API key. EODHD needs the user's own EODHD account and API key. If it matters and you don't know, ask which source they use. Default to Yahoo.
+4. **Pick the data source the user has.** Every plan (the free trial, Non-Professional and Professional) includes every data source and every formula, with one exception: IG historical client sentiment (`EPF.IG.SentimentHistoric*`) needs a paid subscription and is not in the free trial. The paid plans differ only in who may buy them, not in features. For which plan a user qualifies for and what each costs, link the Pricing page: https://www.excelpricefeed.com/pricing (not the manage subscription page, which only covers managing an existing subscription). What a source needs is on the user's side: Yahoo Finance and FRED need nothing. Interactive Brokers (IB) needs the user's own IB account, logged in to Trader Workstation (TWS) or IB Gateway. IG needs the user's own IG account and IG API key, except for IG historical client sentiment, which needs neither. EODHD needs the user's own EODHD account and API key. If it matters and you don't know, ask which source they use. Default to Yahoo.
 5. **Never trade.** EPF also has functions that place, change or close real trades. They are deliberately left out of this skill. Don't write, suggest or reconstruct order or position-closing formulas. If the user wants to trade, tell them to use their broker's platform or the add-in's own documented tools themselves.
 6. **Data, not advice.** EPF supplies market data. Don't present a sheet, or numbers from it, as investment advice or a recommendation to buy or sell. If the user asks what to buy or sell, say it's their decision and build the sheet that helps them compare.
-7. **Leave room for spills.** Array formulas (historical series, option chains, IB portfolio, FRED lookbacks, TA indicators) spill into the cells below and to the right. Put each one in the top-left cell of an empty block, with nothing in the way, or Excel shows `#SPILL!`. Older Excel versions without dynamic arrays need the range selected first and the formula entered with Ctrl+Shift+Enter.
+7. **Leave room for spills.** Array formulas (historical series, option chains, IB portfolio, FRED lookbacks, IG historical client sentiment, TA indicators) spill into the cells below and to the right. Put each one in the top-left cell of an empty block, with nothing in the way, or Excel shows `#SPILL!`. Older Excel versions without dynamic arrays need the range selected first and the formula entered with Ctrl+Shift+Enter.
 8. **Use units correctly.** Historical intraday times are UTC; use `EPF.Dates.UTC.To.Local` or the other `EPF.Dates.UTC.To.*` formulas to convert them. Percentages come in two forms, and each reference file says which a formula returns:
    - **Decimals (0.05 = 5%)**: most yields, margins, returns, growth rates, ownership and weightings from Yahoo and EODHD, and implied volatility (Yahoo options chains, IB `IV` fields). Apply Excel % formatting directly.
    - **Percentage numbers (5 = 5%)**: Yahoo `DayChangePercent` and the pre-, post- and overnight-market change percents, Yahoo `5YearAverageDividendYield` and `DebtToEquity`, IG `ChangePercent` and client sentiment, FRED `PercentChange` formulas and series quoted in percent (`DGS10`, `UNRATE`), and EODHD `PercentInsiders` and `PercentInstitutions`. Divide by 100 before applying % formatting or mixing them with decimals (`=EPF.Yahoo.DayChangePercent(A2)/100`), or leave them unformatted with "%" in the column header.
@@ -25,9 +25,11 @@ Excel Price Feed (EPF) is an add-in for Windows desktop Excel. It adds about 700
 
 ## Before the sheet will work
 
-- The add-in must be installed and activated in Windows desktop Excel. Download: https://www.excelpricefeed.com/userguide/download (10-day free trial, with every data source and formula included). It does not run in Excel for Mac (except through Parallels), Excel for the web or Google Sheets.
+- The add-in must be installed and activated in Windows desktop Excel. Download: https://www.excelpricefeed.com/userguide/download (10-day free trial, with everything except IG historical client sentiment included). It does not run in Excel for Mac (except through Parallels), Excel for the web or Google Sheets.
 - `#NAME?` in an `=EPF.` cell means the add-in isn't installed or loaded in this Excel.
 - "Invalid Subscription" means the trial or subscription has ended. Renew or manage it at https://www.excelpricefeed.com/userguide/manage-subscription; plans and prices are on https://www.excelpricefeed.com/pricing.
+- `#NAME?` only in the `EPF.IG.SentimentHistoric*` cells means the add-in is an older version without these formulas. Update it: https://www.excelpricefeed.com/userguide/add-in-updates.
+- "No sentiment data returned" from those formulas can mean the user is on the free trial, the market isn't one of the [markets with sentiment history](https://www.excelpricefeed.com/userguide/historical-client-sentiment-market-codes-ig-index), or there is no data for those dates.
 - Cells can show `#N/A` or a loading message for a moment while data arrives. That is normal.
 - Yahoo, EODHD and FRED values update when the sheet recalculates, or with the add-in's **Refresh Sheet** and **Auto Refresh** (every 10 seconds to 5 minutes) buttons on the Excel Price Feed ribbon. IB and IG `Stream` formulas update in real time.
 
@@ -64,7 +66,8 @@ Other sources:
 | IB any contract, for example an option | `=EPF.IB.Stream_MarketData("ModelDelta","SPY","OPT","USD","SMART",,"20271217",700,,"C")` |
 | IB live portfolio (spills) | `=EPF.IB.Stream_Portfolio("Symbol,Position,AvCost,Value,DailyPnL,UnrealizedPnL")` |
 | IG live bid / offer | `=EPF.IG.Stream.Bid("CS.D.EURUSD.TODAY.IP")`, `=EPF.IG.Stream.Offer("CS.D.EURUSD.TODAY.IP")` |
-| IG client sentiment | `=EPF.IG.SentimentLong("GBPUSD")` (IG market id) |
+| IG client sentiment now | `=EPF.IG.SentimentLong("GBPUSD")` (IG market id) |
+| IG client sentiment history (spills, paid plans only) | `=EPF.IG.SentimentHistoricDailyLookback("CS.D.GBPUSD.TODAY.IP",30,"ASC",1)` (IG epic, not market id; days, order, headers 1/0) |
 | EODHD fundamentals | `=EPF.EOD.PERatio("AAPL.US")`, `=EPF.EOD.MarketCapitalization("AAPL.US")` |
 | Technical indicator on a price column (spills) | `=EPF.TA.RSI(B2:B251,A2:A251,14)` (prices, dates, lookback) |
 | ISIN to ticker | `=EPF.ID.ISIN.To.Ticker("US0378331005")` |
@@ -77,7 +80,7 @@ Read the file for the data source you are using before writing formulas you have
 - `references/yahoo-financials.md`: Yahoo income statement, balance sheet, cash flow, analyst estimates, ESG
 - `references/yahoo-funds.md`: Yahoo ETF and mutual fund data (holdings, sector weightings, returns)
 - `references/interactive-brokers.md`: IB streaming market data, option Greeks, portfolio, with the list of field names
-- `references/ig.md`: IG prices, streaming, account values, client sentiment, epic lookup, watchlists
+- `references/ig.md`: IG prices, streaming, account values, client sentiment (live and historical), epic lookup, watchlists
 - `references/eodhd.md`: EODHD fundamentals and historical prices
 - `references/fred.md`: FRED economic series
 - `references/analytics.md`: technical indicators (SMA, EMA, RSI, MACD, Bollinger Bands, ATR, VWAP, Aroon, Heikin-Ashi) and Black-Scholes pricing and Greeks
