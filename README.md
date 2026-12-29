@@ -38,22 +38,35 @@ What it doesn't do:
 
 ## Install
 
-- **Claude Code:** inside a session run
+### Claude.ai, Claude Desktop, Cowork and Claude for Excel
 
-  ```
-  /plugin install excel-price-feed --marketplace coderun-technologies/excelpricefeed-skill
-  ```
+Add **Excel Price Feed by Coderun** from Claude's plugin directory: click **Plugins** in the Claude sidebar, open **Discover**, search
+for "Excel Price Feed" and click **Add**. New versions reach you automatically. The directory is available on Pro, Max, Team and
+Enterprise plans.
 
-  or from your shell:
+If you don't have the directory, for example on the Free plan, download
+[excel-price-feed-skill.zip](https://www.excelpricefeed.com/download/excel-price-feed-skill.zip) and upload it in Claude. You
+need to repeat this to get a new version.
 
-  ```
-  claude plugin marketplace add coderun-technologies/excelpricefeed-skill
-  claude plugin install excel-price-feed@excelpricefeed
-  ```
+The [setup guide](https://www.excelpricefeed.com/userguide/claude-skill-setup) has the steps for both, and how to remove an older copy.
 
-- **Claude.ai / Claude Desktop / Cowork:** once the plugin is listed in the Claude directory, add it from there. Until then,
-  download `excel-price-feed-skill.zip` from the [latest release](https://github.com/Coderun-Technologies/excelpricefeed-skill/releases/latest)
-  and upload it in Claude. The [setup guide](https://www.excelpricefeed.com/userguide/claude-skill-setup) has the steps.
+### Claude Code
+
+If you added the plugin from the directory, Claude Code gets it when you sign in with the same account. Otherwise, inside a
+session run:
+
+```
+/plugin install excel-price-feed --marketplace coderun-technologies/excelpricefeed-skill
+```
+
+or from your shell:
+
+```
+claude plugin marketplace add coderun-technologies/excelpricefeed-skill
+claude plugin install excel-price-feed@excelpricefeed
+```
+
+The newest version on GitHub can be ahead of the one in the directory, because each new version is reviewed before it is listed.
 
 ## Support and feedback
 
