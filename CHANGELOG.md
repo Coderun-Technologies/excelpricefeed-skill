@@ -3,6 +3,13 @@
 What changed in each version of the Excel Price Feed skill. Versions follow [semantic versioning](https://semver.org).
 ZIPs are on the [releases page](https://github.com/Coderun-Technologies/excelpricefeed-skill/releases), from 0.2.1 onwards.
 
+## 1.1.0 - 2026-12-29
+
+- Added the three IG historical client sentiment formulas: daily, hourly and between two dates. They need a paid
+  subscription and an up-to-date add-in, but no IG account.
+- The IG monitor template shows how to lay out and chart sentiment history.
+- Corrected the free trial description: it includes everything except IG historical client sentiment.
+
 ## 1.0.0 - 2026-12-22
 
 First public version.
