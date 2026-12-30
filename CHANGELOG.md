@@ -3,6 +3,11 @@
 What changed in each version of the Excel Price Feed skill. Versions follow [semantic versioning](https://semver.org).
 ZIPs are on the [releases page](https://github.com/Coderun-Technologies/excelpricefeed-skill/releases), from 0.2.1 onwards.
 
+## 1.2.0 - 2026-12-30
+
+- Added a reference for the 46 Yahoo Finance and IG functions made for VBA, so Claude can write macros that fetch market data.
+  The functions that place, close or delete orders are left out.
+
 ## 1.1.0 - 2026-12-29
 
 - Added the three IG historical client sentiment formulas: daily, hourly and between two dates. They need a paid

@@ -12,6 +12,7 @@ today and dividend yield". Claude uses the skill to:
 - write live `=EPF.` formulas instead of pasting prices, using only formulas that exist in the add-in;
 - lay out the sheet, with templates for portfolio and dividend trackers, FX and markets dashboards, technical analysis,
   Interactive Brokers portfolios and option Greeks, FRED macro data and IG prices;
+- write VBA macros that fetch Yahoo Finance and IG data, if you ask for one;
 - tell you what the sheet needs before it will work, such as a broker connection or an API key.
 
 What it doesn't do:
@@ -93,7 +94,7 @@ plugins/excel-price-feed/          The plugin, the folder that is submitted to t
   skills/excel-price-feed/
     SKILL.md                       Instructions Claude reads first
     templates.md                   Spreadsheet layouts
-    references/*.md                Formula reference, one file per data source (generated)
+    references/*.md                Formula reference, one file per data source, plus VBA (generated)
   README.md, LICENSE               Shown with the plugin
 CHANGELOG.md                       What changed in each version
 CONTRIBUTING.md, SECURITY.md       How to report problems
