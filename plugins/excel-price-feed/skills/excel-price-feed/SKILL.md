@@ -2,7 +2,7 @@
 name: excel-price-feed
 description: Build live market-data spreadsheets with Excel Price Feed (=EPF. formulas). Use for live or historical prices, fundamentals, FX, options, FRED, Interactive Brokers or IG data in Excel.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Building spreadsheets with Excel Price Feed
@@ -15,7 +15,7 @@ Excel Price Feed (EPF) is an add-in for Windows desktop Excel. It adds about 700
 2. **Only use formulas that exist.** Use only names and argument orders from this skill and its `references/` files. If you can't find a formula for what the user wants, say so; don't invent one. Look up the exact signature in the right reference file before writing a formula you haven't used in this conversation.
 3. **Keep inputs in cells.** Put tickers, dates and settings in their own cells and reference them (`=EPF.Yahoo.Price($A2)`), so the user can change a ticker without editing formulas. Lay out one row per instrument and one column per field, with a header row.
 4. **Pick the data source the user has.** Every plan (the free trial, Non-Professional and Professional) includes every data source and every formula, with one exception: IG historical client sentiment (`EPF.IG.SentimentHistoric*`) needs a paid subscription and is not in the free trial. The paid plans differ only in who may buy them, not in features. For which plan a user qualifies for and what each costs, link the Pricing page: https://www.excelpricefeed.com/pricing (not the manage subscription page, which only covers managing an existing subscription). What a source needs is on the user's side: Yahoo Finance and FRED need nothing. Interactive Brokers (IB) needs the user's own IB account, logged in to Trader Workstation (TWS) or IB Gateway. IG needs the user's own IG account and IG API key, except for IG historical client sentiment, which needs neither. EODHD needs the user's own EODHD account and API key. If it matters and you don't know, ask which source they use. Default to Yahoo.
-5. **Never trade.** EPF also has functions that place, change or close real trades. They are deliberately left out of this skill. Don't write, suggest or reconstruct order or position-closing formulas. If the user wants to trade, tell them to use their broker's platform or the add-in's own documented tools themselves.
+5. **Never trade.** EPF also has functions that place, change or close real trades. They are deliberately left out of this skill. Don't write, suggest or reconstruct order or position-closing formulas or macros. If the user wants to trade, tell them to use their broker's platform or the add-in's own documented tools themselves.
 6. **Data, not advice.** EPF supplies market data. Don't present a sheet, or numbers from it, as investment advice or a recommendation to buy or sell. If the user asks what to buy or sell, say it's their decision and build the sheet that helps them compare.
 7. **Leave room for spills.** Array formulas (historical series, option chains, IB portfolio, FRED lookbacks, IG historical client sentiment, TA indicators) spill into the cells below and to the right. Put each one in the top-left cell of an empty block, with nothing in the way, or Excel shows `#SPILL!`. Older Excel versions without dynamic arrays need the range selected first and the formula entered with Ctrl+Shift+Enter.
 8. **Use units correctly.** Historical intraday times are UTC; use `EPF.Dates.UTC.To.Local` or the other `EPF.Dates.UTC.To.*` formulas to convert them. Percentages come in two forms, and each reference file says which a formula returns:
@@ -85,6 +85,9 @@ Read the file for the data source you are using before writing formulas you have
 - `references/fred.md`: FRED economic series
 - `references/analytics.md`: technical indicators (SMA, EMA, RSI, MACD, Bollinger Bands, ATR, VWAP, Aroon, Heikin-Ashi) and Black-Scholes pricing and Greeks
 - `references/utilities.md`: time-zone conversion, ISIN/CUSIP/SEDOL/FIGI/WKN to ticker, option symbols
+- `references/vba.md`: `EPF.*.VBA.*` functions for macros (Yahoo and IG)
+
+Read `references/vba.md` only when the user asks for a macro or VBA code, or already works in one. Those functions are called with `Application.Run("EPF.Yahoo.VBA.Price", "AAPL")` and never go in a cell; the cell formulas above don't work when called from VBA. If the user only wants data that stays up to date in the sheet, use cell formulas, not a macro. Give the code for the user to paste into the VBA editor (Alt+F11), and tell them to save the workbook as `.xlsm`.
 
 For ready-made layouts (portfolio tracker, dividend tracker, FX and markets dashboard, technical analysis sheet, IB portfolio and option Greeks, FRED macro dashboard, IG monitor), read `templates.md`.
 
